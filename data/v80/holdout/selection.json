@@ -1,0 +1,26 @@
+{
+ "0": {
+  "K": 7000,
+  "schedule": "p_K7000_l3.2_T28.txt",
+  "ed": 12,
+  "mprop": 1,
+  "pvar": 0,
+  "tuning_successes": 252,
+  "tuning_trials": 256,
+  "tuning_mean_device_ms": 0.029924,
+  "tuning_tts99_ms": 0.033135125437136474,
+  "cohort": "tune_01_m0_K7000_ed12_p10/summary.json"
+ },
+ "1": {
+  "K": 10000,
+  "schedule": "r_m8s1_K10000_T35_q5_l2.4_ed12.txt",
+  "ed": 12,
+  "mprop": 8,
+  "pvar": 1,
+  "tuning_successes": 251,
+  "tuning_trials": 256,
+  "tuning_mean_device_ms": 0.041916,
+  "tuning_tts99_ms": 0.04904550007544735,
+  "cohort": "tune_05_m1_K10000_ed12_p81/summary.json"
+ }
+}

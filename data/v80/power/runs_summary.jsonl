@@ -1,0 +1,2 @@
+{"phase": "rw_load", "runs": 700000, "sum_total_us": 44969684.8, "mean_total_us": 64.2424, "mean_device_us": 29.7498, "successes": 685160, "graph_us": 1172191.504}
+{"phase": "rs_load", "runs": 500000, "sum_total_us": 40707237.7, "mean_total_us": 81.4145, "mean_device_us": 41.749, "successes": 486542, "graph_us": 1019241.357}

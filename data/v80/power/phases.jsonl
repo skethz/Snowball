@@ -1,0 +1,16 @@
+{"phase":"resident_idle","start":1795788775.679695338}
+{"phase":"resident_idle","end":1795788795.681619793}
+{"phase":"e_idle0","start":1795790512.397119997}
+{"phase":"e_idle0","end":1795790542.398617007}
+{"phase":"rw_load","start":1795790542.403447276}
+{"phase":"rw_load","host_start":1795790542.404203811}
+{"phase":"rw_load","host_end":1795790589.056245679}
+{"phase":"rw_load","end":1795790589.056964483}
+{"phase":"e_idle1","start":1795790591.820234155}
+{"phase":"e_idle1","end":1795790611.821673393}
+{"phase":"rs_load","start":1795790611.826757670}
+{"phase":"rs_load","host_start":1795790611.827713050}
+{"phase":"rs_load","host_end":1795790654.099451753}
+{"phase":"rs_load","end":1795790654.100102108}
+{"phase":"e_idle2","start":1795790656.082496008}
+{"phase":"e_idle2","end":1795790676.084160420}

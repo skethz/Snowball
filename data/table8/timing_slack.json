@@ -1,0 +1,49 @@
+{
+ "rows": [
+  {
+   "G": 32,
+   "period_ns": 4.0,
+   "wns_ns": 0.555,
+   "tns_ns": 0.0,
+   "failing_endpoints": 0,
+   "setup_endpoints": 8874,
+   "whs_ns": 0.021
+  },
+  {
+   "G": 63,
+   "period_ns": 4.0,
+   "wns_ns": 0.437,
+   "tns_ns": 0.0,
+   "failing_endpoints": 0,
+   "setup_endpoints": 13051,
+   "whs_ns": 0.036
+  },
+  {
+   "G": 125,
+   "period_ns": 4.0,
+   "wns_ns": 0.48,
+   "tns_ns": 0.0,
+   "failing_endpoints": 0,
+   "setup_endpoints": 22283,
+   "whs_ns": 0.032
+  },
+  {
+   "G": 250,
+   "period_ns": 4.0,
+   "wns_ns": 0.114,
+   "tns_ns": 0.0,
+   "failing_endpoints": 0,
+   "setup_endpoints": 40812,
+   "whs_ns": 0.036
+  },
+  {
+   "G": 500,
+   "period_ns": 4.0,
+   "wns_ns": 0.094,
+   "tns_ns": 0.0,
+   "failing_endpoints": 0,
+   "setup_endpoints": 77907,
+   "whs_ns": 0.036
+  }
+ ]
+}

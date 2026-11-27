@@ -1,0 +1,104 @@
+{
+  "status": "Built image; physical execution not yet established",
+  "logic_uuid": "fb94f6ebdeb603e6b4068a1f07bda418",
+  "physical_board_execution": false,
+  "clock": {
+    "requested_mhz": 250,
+    "routed_period_ns": 4.0,
+    "actual_mhz": 249.99999975,
+    "clock": "clock_reset_clk_usr_0",
+    "frequency_source": "Configured nominal CIPS clock and routed MMCM dividers; not an external frequency measurement",
+    "input_mhz": 33.3333333,
+    "feedback_multiplier": 270.0,
+    "input_divider": 3,
+    "output_divider": 12
+  },
+  "files": {
+    "pdi": {
+      "path": "build/sbw250fh1e/snowball_v80.pdi",
+      "bytes": 59044880,
+      "sha256": "1e63d5bbc7401b16f668fed58e2c94e2597b07055101c4165c939711ecbf53e2"
+    },
+    "uuid_manifest": {
+      "path": "build/sbw250fh1e/prj.runs/impl_1/pfm_uuid_manifest.dict",
+      "bytes": 92,
+      "sha256": "e13b79ae071ff17e64c1bb33718656ee826441a121767a9a062ef4f097b5de63"
+    },
+    "hardware_pdi": {
+      "path": "build/sbw250fh1e/prj.runs/impl_1/top_wrapper.pdi",
+      "bytes": 58221376,
+      "sha256": "1a56fdcca82ab40348a88849416b2745cfe25c182f43f1c0eb7c1f19fee86543"
+    },
+    "management_firmware": {
+      "path": "build/sbw250fh1e/amc.elf",
+      "bytes": 2034428,
+      "sha256": "534c3eaf1be783e0c1913c22c184700c15079ec47e7812b6e001417e3bee5a2e"
+    },
+    "hardware_handoff": {
+      "path": "build/sbw250fh1e/amd_v80_gen5x8_25.1.xsa",
+      "bytes": 3418683,
+      "sha256": "1caffe10987a904ceb28b54a7da8ec2fd02f4d248035c3c2be33fdea921121da"
+    },
+    "routed_checkpoint": {
+      "path": "build/sbw250fh1e/prj.runs/impl_1/top_wrapper_routed.dcp",
+      "bytes": 989793660,
+      "sha256": "a03cbdf716a257143028eb29ceb4f73a9e9b90a63bd1d6075d40011b5a2c2e3c"
+    },
+    "routed_timing": {
+      "path": "build/sbw250fh1e/routed_timing.rpt",
+      "bytes": 211388,
+      "sha256": "66d8d4bb4317872e298e1597be92fa9ed8cf2176c2f3013196debecca07de35b"
+    },
+    "timing_signoff": {
+      "path": "build/sbw250fh1e/timing_signoff.json",
+      "bytes": 523,
+      "sha256": "35d7b0584700707251185a521429690f32385030b7060a4d062fc5978391f781"
+    },
+    "timer_structure": {
+      "path": "build/sbw250fh1e/timer_structure.json",
+      "bytes": 94,
+      "sha256": "357f2678e4914efe3c2f6d6efc7bb959caeff96cb9af99128fc0f2b3509ec52c"
+    },
+    "bus_skew": {
+      "path": "build/sbw250fh1e/bus_skew.rpt",
+      "bytes": 95584,
+      "sha256": "a93eb3074062adb41a165dc6c61c33686b7a242a4c3b38baa0aae398f835c4af"
+    },
+    "drc": {
+      "path": "build/sbw250fh1e/drc.rpt",
+      "bytes": 1628443,
+      "sha256": "882484a92ed45dd0605da262ddea5813fbbb6febff4affa24c35b80dbd6e4f43"
+    },
+    "host_binary": {
+      "path": "build/host_sca_sbw",
+      "bytes": 118144,
+      "sha256": "b5c5b3aac8cbd6e53fc9ca9c74d1fc4c79cf382fb28485d18ff8253dc4f08b41"
+    },
+    "graph": {
+      "path": "data/K2000.bin",
+      "bytes": 512012,
+      "sha256": "a3058db6cffdbb632bc46223958cc7f8dce17da22eb2e4bbed6f60f811e6c0e9"
+    },
+    "instrumented_ip": {
+      "path": "build/instrumented/sca_v80/component.xml",
+      "bytes": 208050,
+      "sha256": "6b69fe00110666343532ea8af1fa62dde2fedb2d53b208085666f054ee471941"
+    },
+    "counter_rtl": {
+      "path": "build/instrumented/sca_v80/hdl/verilog/sca_v80_control_s_axi.v",
+      "bytes": 16222,
+      "sha256": "057b001a8a54ec7850a8c0baf6c5e2e86f72ee8029fd3f8da4d28fe9b6dc162f"
+    },
+    "instrumentation": {
+      "path": "results/instrumentation_sbw.json",
+      "bytes": 710,
+      "sha256": "9d97469286c64c9a8c98b54977863dd47ea5c4111cad4f92140905792ad118ec"
+    }
+  },
+  "pdi_format": "Normal boot image with matching AMC; no flash-partition-table prefix",
+  "recovery_image": {
+    "path": "/opt/amd/aved/amd_v80_gen5x8_25.1_exdes_1_xbtest_stress/design.pdi",
+    "sha256": "03c299444401bb0ae98497134cbdccdbedd5a3d0f11709a6ede4c94eef248201",
+    "logic_uuid": "5a73aca29b601abfd14ffca90557701b"
+  }
+}

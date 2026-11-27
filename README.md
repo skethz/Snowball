@@ -1,0 +1,231 @@
+# Snowball: A Scalable All-to-All Ising Machine with Dual-Mode Markov Chain Monte Carlo Spin Selection and Group-Parallel Spin Updates for Fast Combinatorial Optimization
+
+Hardware sources, cycle-level model, experiment scripts and measured data for the evaluation of **Snowball** on an AMD Alveo V80 accelerator card.
+
+By **Seungki Hong**, **Kyeongwon Jeong**, and **Taekwang Jang**<br>
+ETH Zurich
+
+[![arXiv](https://img.shields.io/badge/arXiv-2601.21058v2-215CAF?logo=arxiv)](https://arxiv.org/abs/2601.21058v2)
+[![Code](https://img.shields.io/badge/Code-GitHub-215CAF?logo=github)](https://github.com/skethz/Snowball)
+[![Hardware](https://img.shields.io/badge/Hardware-AMD_Alveo_V80-215CAF)](#architecture)
+[![Results](https://img.shields.io/badge/Results-Tables_III--VIII-215CAF)](#results)
+
+> **Abstract:** Ising machines have emerged as accelerators for combinatorial optimization. To enable practical deployment, this work aims to reduce time-to-solution (TTS), the time a solver needs to reach a target solution quality with a given probability, by addressing three challenges: (1) hardware topology, (2) spin selection and update algorithms, and (3) scalable coupling-coefficient precision. Restricted topologies require minor embedding; naive parallel updates can oscillate or stall; and limited precision can preclude feasible mappings or degrade solution quality. This work presents *Snowball*, a digital, scalable, all-to-all coupled Ising machine that integrates dual-mode Markov chain Monte Carlo spin selection with group-parallel spin updates: in every clock cycle each group of 16 spins applies at most one flip, and an inertia that depends on each spin's recent history suppresses the flip-backs of simultaneous updates. A prototype on an AMD Alveo V80 accelerator card reaches the target cut of the 2,000-spin complete-graph benchmark of prior work with probability 0.99 in **0.0384 ms** (TTS(0.99)), **17.7×** below the value reported for the simulator of a state-of-the-art Ising machine. The prototype stores ±1 couplings; wider couplings take one coupling memory per bit plane and sign. On a cycle-level model and a 2,000-spin complete graph with 8-bit Gaussian couplings, four planes per sign come within 1% of the best cut with TTS(0.99) of 0.0659 ms (0.0556 ms with the 8-bit couplings), where ±1 couplings never do.
+
+<p align="center">
+  <img src="figures/speedup.png" width="760" alt="TTS(0.99) speedup over Neal on the K2000 Max-Cut instance">
+</p>
+
+*Fig. 1: Speedup in TTS(0.99) over the Neal baseline (17,693 ms) on the K<sub>2000</sub> Max-Cut instance. Snowball: measured on the V80 in its roulette-wheel (RW) and random-scan (RS) modes; the other machines: published values.*
+
+**Table VI: TTS(0.99) on the K<sub>2000</sub> Max-Cut instance (target cut 33,000).**
+
+| Ising machine | Hardware | t<sub>a</sub> [ms] | P<sub>a</sub>(t<sub>a</sub>) | TTS(0.99) [ms] |
+| --- | --- | ---: | ---: | ---: |
+| Neal | CPU | 4610 / 5646 | 0.38 / 0.77 | 44413 / 17693 |
+| CIM | Optics | 5 | 0.02 | 1139.74 |
+| SB | FPGA | 0.5 | 0.04 | 56.14 |
+| STATICA<sup>†</sup> | ASIC | 0.13 / 0.48 | 0.07 / 0.77 | 8.23 / 1.5 |
+| ReAIM<sup>‡</sup> | ASIC | 0.15 / 0.23 | 0.47 / 0.8 | 1.11 / 0.68 |
+| **Snowball RW** | **FPGA (V80)** | **0.0297** | **0.972** | **0.0384** (0.0346–0.0427) |
+| **Snowball RS** | **FPGA (V80)** | **0.0417** | **0.978** | **0.0506** (0.0453–0.0566) |
+
+<sup>†</sup> 2K-spin STATICA simulator. <sup>‡</sup> ReAIM simulator. Values other than Snowball's are taken from the respective publications. Snowball: AMD Alveo V80 at 250 MHz; RW with K = 7,000 cycles, RS with K = 10,000 cycles and M = 8 proposals per group and cycle; 1,024 held-out runs per mode, each checked bit for bit against the software model; 95% Clopper–Pearson intervals in brackets. The paper's table rounds Snowball's values to two decimals.
+
+## 📑 Contents
+
+1. [Environment](#environment)
+2. [Installation](#installation)
+3. [Repository Layout](#repository-layout)
+4. [Benchmark Instances](#benchmark-instances)
+5. [Reproducing the Evaluation](#reproducing-the-evaluation)
+6. [Results](#results)
+7. [Algorithm](#algorithm)
+8. [Architecture](#architecture)
+9. [Reproducibility](#reproducibility)
+10. [Citation](#citation)
+
+## <a name="environment"></a> 📢 Environment
+
+- **Tables and figures from the stored data:** Python 3.8 or later; the tables need only the standard library, the figures need matplotlib.
+- **Software experiments** (Tables III, IV, V and the time part of Table VIII): Linux, a C++17 compiler (the paper used g++ 13.3.0 with `-O3`), Python 3.12 with the packages in [requirements.txt](requirements.txt). Table III ran on one core of an NVIDIA Grace CPU (Arm Neoverse V2); the other experiments ran on multi-core Linux servers. Their results do not depend on the number of threads.
+- **Hardware** (Tables VI and VII, Fig. 14, the area part of Table VIII): AMD Alveo V80 (part xcv80-lsva4737-2MHP-e-S) in an x86 host with Ubuntu 24.04, Vivado and Vitis 2025.1, the [AVED](https://github.com/Xilinx/AVED) shell `amd_v80_gen5x8_25.1` with its management interface AMI (`ami_tool`, `libami.a`), and Icarus Verilog 12 or later for the RTL simulation.
+
+## <a name="installation"></a> ⚙️ Installation
+
+```bash
+git clone https://github.com/skethz/Snowball.git
+cd Snowball
+
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+make -C model            # cycle-level model: model/snowball_model
+make -C baselines        # ReAIM-family algorithms of Table III: baselines/reaim_mcp
+python3 instances/fetch.py        # Gset graphs and the K2000 instance (WK2000_1.rud), SHA-256 checked
+bash instances/generate.sh        # synthetic instances of Tables V and VIII, SHA-256 checked
+```
+
+The tables and figures can be regenerated from [`data/`](data/) without any of the build steps.
+
+## <a name="repository-layout"></a> 🗂️ Repository Layout
+
+| Path | Content |
+| --- | --- |
+| [`model/`](model/) | Cycle-level model of the engine (`snowball_model.cpp`, one source for Tables III, IV, V and VIII) and the formal reference model of the V80 hardware (`sbw_ref.hpp`), with a bit-exact cross-check (`validate.sh`) |
+| [`baselines/`](baselines/) | C++ port of the ReAIM-family algorithms (SFG, MFG, SFA, MFA, ASF, AMF, ASA) of Table III; Neal and Tabu come from `dwave-neal` and `dwave-samplers` |
+| [`instances/`](instances/) | Download and generation scripts for every benchmark instance, with SHA-256 lists |
+| [`experiments/`](experiments/) | One folder per experiment with a `run.sh` that holds the exact commands of the paper: `table3_gset`, `table4_ablation`, `table5_precision`, `table8_scaling`, `v80` (Tables VI and VII, Fig. 14) |
+| [`hw/`](hw/) | V80 image: RTL core (`rtl/`), HLS data mover (`hls/`), host programs and a software model of the card (`host/`), build flow (`board/`), RTL simulation (`sim/`) |
+| [`data/`](data/) | The measured data behind every number of Tables III–VIII and Figs. 13–14 |
+| [`tools/`](tools/) | `tables.py` and `figures.py`: Tables III–VIII and Figs. 13–14 from `data/` |
+| [`tests/`](tests/) | Checks that the regenerated tables, figures and summaries equal the published ones |
+| [`docs/reproduction.md`](docs/reproduction.md) | Protocols, commands, run IDs, costs and output formats of every experiment |
+
+## <a name="benchmark-instances"></a> 🧩 Benchmark Instances
+
+| Instance | Used in | Source |
+| --- | --- | --- |
+| G6, G61, G18, G64, G11, G62 | Table III | [Gset](https://web.stanford.edu/~yyye/yyye/Gset/) (Stanford) |
+| G7, G12, G19 | Table III (choice of the Snowball setting) | Gset |
+| K<sub>2000</sub> (`WK2000_1.rud`, ±1 weights) | Tables IV, VI, VII, VIII, Fig. 14 | [hariby/SA-complete-graph](https://github.com/hariby/SA-complete-graph) (pinned commit) |
+| K<sub>1000</sub>, K<sub>4000</sub>, K<sub>8000</sub> (±1 weights) | Table VIII | `instances/gen_complete.py`, seed 20261127 + N |
+| K<sub>2000</sub> with 8-bit Gaussian couplings and its bit-plane reductions | Table V | `instances/gen_precision.py`, seed 20261127 |
+
+Instance files are not stored in the repository; [`instances/fetch.py`](instances/fetch.py) and [`instances/generate.sh`](instances/generate.sh) create them and check them against [`instances/SHA256SUMS`](instances/SHA256SUMS).
+
+## <a name="reproducing-the-evaluation"></a> 🔧 Reproducing the Evaluation
+
+Every table and figure of the evaluation can be regenerated from the stored data in about a second:
+
+```bash
+python3 tools/tables.py              # Tables III-VIII as Markdown (or: tools/tables.py VI VII)
+python3 tools/figures.py             # results/fig13_gset_runtime.pdf, results/fig14_launch_time.pdf
+```
+
+`tools/figures.py` draws Figs. 13 and 14 as in the paper and prints the launch-time values stated with Fig. 14. To repeat the measurements themselves:
+
+| Item | Content | Stored data | Rerun | Cost |
+| --- | --- | --- | --- | --- |
+| Table III, Fig. 13 | Best signed cut of 11 algorithms on 6 Gset graphs at 4,096 steps; CPU time per run | [`data/table3`](data/table3) | [`experiments/table3_gset/run.sh`](experiments/table3_gset/run.sh) | ~4 min on one core |
+| Table IV | Ablation: 3 update rules × 3 inertia rules on K<sub>2000</sub> | [`data/table4`](data/table4) | [`experiments/table4_ablation/run.sh`](experiments/table4_ablation/run.sh) | ~400 core-h |
+| Table V | Coupling precision (bit planes per sign) | [`data/table5`](data/table5) | [`experiments/table5_precision/run.sh`](experiments/table5_precision/run.sh) | ~4 core-h |
+| Table VI | TTS(0.99) on the V80, 1,024 held-out runs per mode | [`data/v80/holdout`](data/v80/holdout) | [`experiments/v80/run_holdout.sh`](experiments/v80/run_holdout.sh) | minutes on the card |
+| Fig. 14, Table VII | Time per run versus K; board power and energy | [`data/v80/timing`](data/v80/timing), [`data/v80/power`](data/v80/power) | [`run_timing.sh`](experiments/v80/run_timing.sh), [`run_power.sh`](experiments/v80/run_power.sh) | minutes on the card |
+| Table VIII | Area of one group versus G (out of context); TTS versus N and field latency | [`data/table8`](data/table8) | [`experiments/table8_scaling/run.sh`](experiments/table8_scaling/run.sh) | ~250 core-h; ~20 min of Vivado |
+
+The V80 experiments need the board image: [`hw/board/build_image.sh`](hw/board/build_image.sh) builds it (3–7 h), [`hw/host/compile_hosts.sh`](hw/host/compile_hosts.sh) compiles the host programs, and the session scripts in [`experiments/v80/`](experiments/v80/) check the logic UUID of the resident image before they run. The [reproduction guide](docs/reproduction.md) gives the protocol of every experiment (run IDs, schedules, selection rules), the full commands and the output formats.
+
+## <a name="results"></a> 📈 Results
+
+Output of `python3 tools/tables.py`, identical to the paper.
+
+**Table III: Best signed cut of 20 runs on Gset (higher is better), all algorithms at 4,096 steps that each evaluate every spin once.**
+
+| | SFG | MFG | SFA | MFA | ASF | AMF | ASA | Neal | Tabu | RW | RS |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| G6 | 2142 | 2162 | 2116 | 2176 | 2130 | 2175 | 1906 | 2178 | 2172 | 2175 | 2176 |
+| G61 | 2512 | 4397 | 4773 | 5554 | 4741 | 5535 | 4311 | 5768 | 5220 | 5698 | 5715 |
+| G18 | 902 | 941 | 935 | 972 | 934 | 975 | 671 | 988 | 934 | 984 | 986 |
+| G64 | 4773 | 7850 | 4955 | 6745 | 4832 | 6826 | 3380 | 8672 | 8047 | 8604 | 8604 |
+| G11 | 160 | 168 | 556 | 562 | 552 | 562 | 550 | 564 | 556 | 560 | 558 |
+| G62 | 632 | 832 | 4220 | 4712 | 4234 | 4712 | 4636 | 4832 | 4474 | 4784 | 4786 |
+
+**Table IV: Ablation on K<sub>2000</sub> (roulette-wheel mode, cycle-level model at 250 MHz, schedule selected on 256 tuning starts, 1,024 held-out runs; times in ms).**
+
+| Flips per cycle | Inertia | K | P<sub>a</sub> | t<sub>a</sub> | TTS(0.99) | 95% CI |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| One | none | 560,000 | 0.873 | 2.24 | 5.00 | 4.62–5.42 |
+| | constant | 784,000 | 0.974 | 3.14 | 3.97 | 3.57–4.42 |
+| | history | 400,000 | 0.893 | 1.60 | 3.31 | 3.05–3.59 |
+| All | none | 7,500 | 0.698 | 0.0317 | 0.122 | 0.113–0.132 |
+| | constant | 7,500 | 0.925 | 0.0317 | 0.0565 | 0.0519–0.0616 |
+| | history | 5,400 | 0.909 | 0.0233 | 0.0448 | 0.0413–0.0487 |
+| One per group | none | 19,600 | 0.806 | 0.0801 | 0.225 | 0.209–0.244 |
+| | constant | 14,000 | 0.941 | 0.0577 | 0.0937 | 0.0858–0.103 |
+| | **history** | **7,000** | **0.980** | **0.0297** | **0.0348** | 0.0310–0.0391 |
+
+**Table V: Effect of coupling precision (cycle-level model, 8-bit Gaussian couplings, 1,024 held-out runs per row; times in ms).**
+
+| Planes per sign | Memories | Mean cut [%] | P<sub>a</sub> | TTS(0.99) | 95% CI |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| ±1 (V80) | 1 | 78.09 | 0.000 | ∞ | 38.0–∞ |
+| 1 | 2 | 89.07 | 0.000 | ∞ | 38.0–∞ |
+| 2 | 4 | 96.95 | 0.000 | ∞ | 38.0–∞ |
+| 3 | 6 | 98.80 | 0.271 | 0.432 | 0.384–0.489 |
+| 4 | 8 | 99.37 | 0.875 | 0.0659 | 0.0609–0.0714 |
+| 7 (8-bit) | 14 | 99.44 | 0.915 | 0.0556 | 0.0511–0.0605 |
+
+**Table VII: Snowball on the AMD Alveo V80 (250 MHz): measured time, power and energy per mode.**
+
+| | RW | RS |
+| --- | ---: | ---: |
+| Spins tested per group and cycle | 16 | 8 |
+| Run length K [cycles] | 7,000 | 10,000 |
+| Run time, device / end to end [ms] | 0.0297 / 0.0418 | 0.0417 / 0.0545 |
+| TTS(0.99), device / end to end [ms] | 0.0384 / 0.0540 | 0.0506 / 0.0661 |
+| Board power, idle / running [W] | 43.3 / 58.8 | 43.3 / 58.4 |
+| Energy per run [mJ] | ≤ 3.78 | ≤ 4.75 |
+| Energy per solution, TTS(0.99) [mJ] | ≤ 4.88 | ≤ 5.77 |
+
+**Table VIII: Scaling with the number of spins (area: one group out of context after routing; time: cycle-level model, 1,024 held-out runs per row, in cycles).**
+
+| N | G | LUTs per group | Engine LUTs [M] | K | P<sub>a</sub> | TTS(0.99) [cycles] | 95% CI | Flips per cycle |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1,000 | 63 | 5,475 | 0.34 | 3,500 | 0.661 | 16,749 | 15,471–18,169 | 21.5 |
+| 2,000 | 125 | 7,807 | 0.98 | 7,000 | 0.972 | 9,607 | 8,645–10,673 | 42.8 |
+| 4,000 | 250 | 12,675 | 3.17 | 3,500 | 0.980 | 4,605 | 4,096–5,169 | 82.7 |
+| 8,000 | 500 | 22,484 | 11.24 | 3,500 | 0.966 | 5,368 | 4,855–5,937 | 166.0 |
+
+## <a name="algorithm"></a> 📐 Algorithm
+
+<p align="center">
+  <img src="figures/group_parallel.png" width="520" alt="Group-parallel spin selection in one clock cycle, roulette-wheel and random-scan modes">
+</p>
+
+*Fig. 11: Group-parallel spin selection in one clock cycle. Top: the G groups of 16 consecutive spins select at the same time, and each flips at most one spin. Bottom: one group in the two modes, with the same acceptances and the same random offset o. (a) Roulette-wheel mode (RW): all 16 spins are tested, and the first accepting spin at or cyclically after s<sub>o</sub> flips. (b) Random-scan mode (RS) with M = 4 and stride d = 3: only the proposals k<sub>j</sub> = (o + j·d) mod 16 are tested, in this order, and the first accepting one flips.*
+
+In every cycle each spin decides whether it would accept a flip: it compares s<sub>i</sub>u<sub>i</sub> (spin times local field) with a threshold drawn from 16 random bits, the annealing temperature T<sub>k</sub> and an inertia q<sub>i</sub>. The inertia is larger for a spin that changed within the last D cycles, which suppresses the flip-backs of coupled spins that flip in the same cycle on fields that do not yet show each other's flips. Each group then applies at most one of its accepting spins, so up to G = N/16 flips are applied per cycle. The cycle-level model [`model/snowball_model.cpp`](model/snowball_model.cpp) documents the update rule exactly, and [`model/sbw_ref.hpp`](model/sbw_ref.hpp) is the formal reference model that the RTL, the host programs and the card are checked against.
+
+## <a name="architecture"></a> 🏗️ Architecture
+
+<p align="center">
+  <img src="figures/architecture.png" width="980" alt="Snowball on the AMD Alveo V80: floorplan and the four-stage feedback loop">
+</p>
+
+*Fig. 12: Snowball on the AMD Alveo V80. (a) Floorplan: the 125 groups occupy two device regions (SLRs); the host writes the graph and the schedule once into HBM over PCIe, a data mover streams them into the core, and each run receives only a 64-bit identifier, from which the card generates the seeds of its random generators. (b) One trip around the feedback loop, one register stage per clock cycle: group selection, distribution of the 125 flip addresses to all 2,000 spins, coupling-memory read and population count, field update and comparison. A flip of cycle t reaches the decisions of cycle t+4 (t+5 across the SLRs).*
+
+The RTL of the core is in [`hw/rtl/`](hw/rtl/) (`sbw_core.v`, `sbw_cluster.v` for one group of 16 spins, `sbw_top.v`), the HLS data mover in [`hw/hls/`](hw/hls/), and the AVED-based build flow in [`hw/board/`](hw/board/). The image of the paper runs at 250 MHz (logic UUID `fb94f6ebdeb603e6b4068a1f07bda418`); [`data/v80/image_manifest.json`](data/v80/image_manifest.json) records its clock and file hashes, and [`data/v80/inputs.sha256`](data/v80/inputs.sha256) the hashes of the sources it was built from. Source comments call the group-parallel engine *Snowball-W*.
+
+## <a name="reproducibility"></a> ✅ Reproducibility
+
+The [reproduction guide](docs/reproduction.md) covers the protocol, commands, run IDs and output format of every experiment, the board flow and the known limits of reproduction. The checks below run on the stored data:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+They regenerate Tables III–VIII, the values stated in the text and Figs. 13–14 and compare them with the paper; they rebuild every stored summary (Tables III, IV, V, VII and VIII) byte for byte from the raw data next to it; and, once `instances/WK2000_1.rud` has been fetched, they run the cycle-level model on held-out run IDs of the card and compare cut and flip count per run with the V80 measurements of Table VI. Further checks of the hardware sources:
+
+```bash
+bash model/validate.sh               # model against the formal reference model, bit for bit (~30 s)
+bash hw/sim/run_sim.sh quick         # RTL against the reference model (Icarus Verilog)
+bash hw/host/mock/run_mock_test.sh   # host programs against a software model of the card
+```
+
+The cuts, success counts and flip counts of every experiment are deterministic functions of the run IDs and do not depend on the machine or the number of threads; the only exception is Tabu in Table III, whose library builds differ between platforms. CPU times (Fig. 13) depend on the machine.
+
+## <a name="citation"></a> 📚 Citation
+
+```bibtex
+@misc{hong2026snowball,
+  title = {Snowball: A Scalable All-to-All Ising Machine with Dual-Mode Markov Chain Monte Carlo Spin Selection and Group-Parallel Spin Updates for Fast Combinatorial Optimization},
+  author = {Seungki Hong and Kyeongwon Jeong and Taekwang Jang},
+  year = {2026},
+  eprint = {2601.21058},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.LG},
+  url = {https://arxiv.org/abs/2601.21058}
+}
+```

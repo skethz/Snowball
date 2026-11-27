@@ -1,0 +1,7 @@
+# Table III baselines (versions of the paper run, Python 3.12.3; numpy 2.x, exact version not recorded)
+numpy
+dimod==0.12.20
+dwave-neal==0.6.0
+dwave-samplers==1.5.0
+# Fig. 13 and Fig. 14 (tools/figures.py)
+matplotlib

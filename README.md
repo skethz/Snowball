@@ -104,33 +104,38 @@ python3 tools/tables.py              # Tables III-VIII as Markdown (or: tools/ta
 python3 tools/figures.py             # results/fig13_gset_runtime.pdf, results/fig14_launch_time.pdf
 ```
 
-`tools/figures.py` draws Figs. 13 and 14 as in the paper and prints the launch-time values stated with Fig. 14. To repeat the measurements themselves:
+`tools/figures.py` draws Figs. 13 and 14 as in the paper and prints the launch-time values stated with Fig. 14. To repeat the measurements themselves, run the script of each item in [`experiments/`](experiments/); the stored data of each item are in [`data/`](data/) (`table3`, `table4`, `table5`, `table8`, `v80`).
 
-| Item | Content | Stored data | Rerun | Cost |
-| --- | --- | --- | --- | --- |
-| Table III, Fig. 13 | Best signed cut of 11 algorithms on 6 Gset graphs at 4,096 steps; CPU time per run | [`data/table3`](data/table3) | [`experiments/table3_gset/run.sh`](experiments/table3_gset/run.sh) | ~4 min on one core |
-| Table IV | Ablation: 3 update rules × 3 inertia rules on K<sub>2000</sub> | [`data/table4`](data/table4) | [`experiments/table4_ablation/run.sh`](experiments/table4_ablation/run.sh) | ~400 core-h |
-| Table V | Coupling precision (bit planes per sign) | [`data/table5`](data/table5) | [`experiments/table5_precision/run.sh`](experiments/table5_precision/run.sh) | ~4 core-h |
-| Table VI | TTS(0.99) on the V80, 1,024 held-out runs per mode | [`data/v80/holdout`](data/v80/holdout) | [`experiments/v80/run_holdout.sh`](experiments/v80/run_holdout.sh) | minutes on the card |
-| Fig. 14, Table VII | Time per run versus K; board power and energy | [`data/v80/timing`](data/v80/timing), [`data/v80/power`](data/v80/power) | [`run_timing.sh`](experiments/v80/run_timing.sh), [`run_power.sh`](experiments/v80/run_power.sh) | minutes on the card |
-| Table VIII | Area of one group versus G (out of context); TTS versus N and field latency | [`data/table8`](data/table8) | [`experiments/table8_scaling/run.sh`](experiments/table8_scaling/run.sh) | ~250 core-h; ~20 min of Vivado |
+| Item | Script in `experiments/` | Cost |
+| --- | --- | --- |
+| Table III, Fig. 13: Gset at 4,096 steps | [`table3_gset/run.sh`](experiments/table3_gset/run.sh) | ~4 min, one core |
+| Table IV: ablation | [`table4_ablation/run.sh`](experiments/table4_ablation/run.sh) | ~400 core-h |
+| Table V: coupling precision | [`table5_precision/run.sh`](experiments/table5_precision/run.sh) | ~4 core-h |
+| Table VI: TTS(0.99) on the V80 | [`v80/run_holdout.sh`](experiments/v80/run_holdout.sh) | minutes on the card |
+| Fig. 14, Table VII: time and power | [`v80/run_timing.sh`](experiments/v80/run_timing.sh), [`v80/run_power.sh`](experiments/v80/run_power.sh) | minutes on the card |
+| Table VIII: scaling | [`table8_scaling/run.sh`](experiments/table8_scaling/run.sh) | ~250 core-h, 20 min of Vivado |
 
 The V80 experiments need the board image: [`hw/board/build_image.sh`](hw/board/build_image.sh) builds it (3–7 h), [`hw/host/compile_hosts.sh`](hw/host/compile_hosts.sh) compiles the host programs, and the session scripts in [`experiments/v80/`](experiments/v80/) check the logic UUID of the resident image before they run. The [reproduction guide](docs/reproduction.md) gives the protocol of every experiment (run IDs, schedules, selection rules), the full commands and the output formats.
 
 ## <a name="results"></a> 📈 Results
 
-Output of `python3 tools/tables.py`, identical to the paper.
+Output of `python3 tools/tables.py`, identical to the paper (Table III with rows and columns swapped).
 
 **Table III: Best signed cut of 20 runs on Gset (higher is better), all algorithms at 4,096 steps that each evaluate every spin once.**
 
-| | SFG | MFG | SFA | MFA | ASF | AMF | ASA | Neal | Tabu | RW | RS |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| G6 | 2142 | 2162 | 2116 | 2176 | 2130 | 2175 | 1906 | 2178 | 2172 | 2175 | 2176 |
-| G61 | 2512 | 4397 | 4773 | 5554 | 4741 | 5535 | 4311 | 5768 | 5220 | 5698 | 5715 |
-| G18 | 902 | 941 | 935 | 972 | 934 | 975 | 671 | 988 | 934 | 984 | 986 |
-| G64 | 4773 | 7850 | 4955 | 6745 | 4832 | 6826 | 3380 | 8672 | 8047 | 8604 | 8604 |
-| G11 | 160 | 168 | 556 | 562 | 552 | 562 | 550 | 564 | 556 | 560 | 558 |
-| G62 | 632 | 832 | 4220 | 4712 | 4234 | 4712 | 4636 | 4832 | 4474 | 4784 | 4786 |
+| Algorithm | G6 | G61 | G18 | G64 | G11 | G62 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| SFG | 2142 | 2512 | 902 | 4773 | 160 | 632 |
+| MFG | 2162 | 4397 | 941 | 7850 | 168 | 832 |
+| SFA | 2116 | 4773 | 935 | 4955 | 556 | 4220 |
+| MFA | 2176 | 5554 | 972 | 6745 | 562 | 4712 |
+| ASF | 2130 | 4741 | 934 | 4832 | 552 | 4234 |
+| AMF | 2175 | 5535 | 975 | 6826 | 562 | 4712 |
+| ASA | 1906 | 4311 | 671 | 3380 | 550 | 4636 |
+| Neal | 2178 | 5768 | 988 | 8672 | 564 | 4832 |
+| Tabu | 2172 | 5220 | 934 | 8047 | 556 | 4474 |
+| **RW** | 2175 | 5698 | 984 | 8604 | 560 | 4784 |
+| **RS** | 2176 | 5715 | 986 | 8604 | 558 | 4786 |
 
 **Table IV: Ablation on K<sub>2000</sub> (roulette-wheel mode, cycle-level model at 250 MHz, schedule selected on 256 tuning starts, 1,024 held-out runs; times in ms).**
 

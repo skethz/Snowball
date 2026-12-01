@@ -5,7 +5,7 @@ Hardware sources, cycle-level model, experiment scripts and measured data for th
 By **Seungki Hong**, **Kyeongwon Jeong**, and **Taekwang Jang**<br>
 ETH Zurich
 
-[![arXiv](https://img.shields.io/badge/arXiv-2601.21058v2-215CAF?logo=arxiv)](https://arxiv.org/abs/2601.21058v2)
+[![arXiv:2601.21058v2](https://img.shields.io/badge/arXiv-2601.21058v2-215CAF?logo=arxiv)](https://arxiv.org/abs/2601.21058v2)
 [![Code](https://img.shields.io/badge/Code-GitHub-215CAF?logo=github)](https://github.com/skethz/Snowball)
 [![Hardware](https://img.shields.io/badge/Hardware-AMD_Alveo_V80-215CAF)](#architecture)
 [![Results](https://img.shields.io/badge/Results-Tables_III--VIII-215CAF)](#results)
@@ -228,9 +228,9 @@ The cuts, success counts and flip counts of every experiment are deterministic f
   title = {Snowball: A Scalable All-to-All Ising Machine with Dual-Mode Markov Chain Monte Carlo Spin Selection and Group-Parallel Spin Updates for Fast Combinatorial Optimization},
   author = {Seungki Hong and Kyeongwon Jeong and Taekwang Jang},
   year = {2026},
-  eprint = {2601.21058},
+  eprint = {2601.21058v2},
   archivePrefix = {arXiv},
   primaryClass = {cs.LG},
-  url = {https://arxiv.org/abs/2601.21058}
+  url = {https://arxiv.org/abs/2601.21058v2}
 }
 ```

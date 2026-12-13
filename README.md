@@ -1,11 +1,11 @@
 # Snowball: A Scalable All-to-All Ising Machine with Dual-Mode Markov Chain Monte Carlo Spin Selection and Group-Parallel Spin Updates for Fast Combinatorial Optimization
 
-Hardware sources, cycle-level model, experiment scripts and measured data for the evaluation and the applications of **Snowball** on an AMD Alveo V80 accelerator card. Table, figure and section numbers follow arXiv v3 of the paper.
+Hardware sources, cycle-level model, experiment scripts and measured data for the evaluation and the applications of **Snowball** on an AMD Alveo V80 accelerator card.
 
 By **Seungki Hong**<sup>1</sup>, **Kyeongwon Jeong**<sup>2</sup>, and **Taekwang Jang**<sup>1</sup><br>
 <sup>1</sup> ETH Zurich, <sup>2</sup> Yonsei University
 
-[![arXiv](https://img.shields.io/badge/arXiv-2601.21058-215CAF?logo=arxiv)](https://arxiv.org/abs/2601.21058)
+[![arXiv](https://img.shields.io/badge/arXiv-2601.21058v3-215CAF?logo=arxiv)](https://arxiv.org/abs/2601.21058v3)
 [![Code](https://img.shields.io/badge/Code-GitHub-215CAF?logo=github)](https://github.com/skethz/Snowball)
 [![Hardware](https://img.shields.io/badge/Hardware-AMD_Alveo_V80-215CAF)](#architecture)
 [![Results](https://img.shields.io/badge/Results-Tables_2--7,_Figs._14--20-215CAF)](#results)
@@ -269,10 +269,10 @@ The cuts, success counts and flip counts of every experiment are deterministic f
   title = {Snowball: A Scalable All-to-All Ising Machine with Dual-Mode Markov Chain Monte Carlo Spin Selection and Group-Parallel Spin Updates for Fast Combinatorial Optimization},
   author = {Seungki Hong and Kyeongwon Jeong and Taekwang Jang},
   year = {2026},
-  eprint = {2601.21058},
+  eprint = {2601.21058v3},
   archivePrefix = {arXiv},
   primaryClass = {cs.LG},
-  url = {https://arxiv.org/abs/2601.21058}
+  url = {https://arxiv.org/abs/2601.21058v3}
 }
 ```
 

@@ -9,6 +9,7 @@ ETH Zurich
 [![Code](https://img.shields.io/badge/Code-GitHub-215CAF?logo=github)](https://github.com/skethz/Snowball)
 [![Hardware](https://img.shields.io/badge/Hardware-AMD_Alveo_V80-215CAF)](#architecture)
 [![Results](https://img.shields.io/badge/Results-Tables_III--VIII-215CAF)](#results)
+[![License](https://img.shields.io/badge/License-Apache_2.0-215CAF)](LICENSE)
 
 > **Abstract:** Ising machines have emerged as accelerators for combinatorial optimization. To enable practical deployment, this work aims to reduce time-to-solution (TTS), the time a solver needs to reach a target solution quality with a given probability, by addressing three challenges: (1) hardware topology, (2) spin selection and update algorithms, and (3) scalable coupling-coefficient precision. Restricted topologies require minor embedding; naive parallel updates can oscillate or stall; and limited precision can preclude feasible mappings or degrade solution quality. This work presents *Snowball*, a digital, scalable, all-to-all coupled Ising machine that integrates dual-mode Markov chain Monte Carlo spin selection with group-parallel spin updates: in every clock cycle each group of 16 spins applies at most one flip, and an inertia that depends on each spin's recent history suppresses the flip-backs of simultaneous updates. The design scales with the problem size: only the coupling logic grows faster than the number of spins, quadratically like the couplings themselves, while the flips per cycle grow in proportion to it. Couplings wider than ±1 take one coupling memory per bit plane and sign; on a cycle-level model, four planes per sign reach within 1% of the best cut on a 2,000-spin complete graph with 8-bit Gaussian couplings, which ±1 couplings never reach. A prototype with ±1 couplings on an AMD Alveo V80 accelerator card reaches the target cut of the 2,000-spin complete-graph benchmark of prior work with probability 0.99 in **0.0384 ms** (TTS(0.99)), **17.7×** below the value reported for the simulator of a state-of-the-art Ising machine.
 
@@ -44,6 +45,7 @@ ETH Zurich
 8. [Architecture](#architecture)
 9. [Reproducibility](#reproducibility)
 10. [Citation](#citation)
+11. [License](#license)
 
 ## <a name="environment"></a> 📢 Environment
 
@@ -234,3 +236,9 @@ The cuts, success counts and flip counts of every experiment are deterministic f
   url = {https://arxiv.org/abs/2601.21058}
 }
 ```
+
+## <a name="license"></a> ⚖️ License
+
+Copyright 2026 The Snowball authors. This repository is released under the [Apache License 2.0](LICENSE).
+
+The build flow calls the [AVED](https://github.com/Xilinx/AVED) shell, its AMI library and the Vivado and Vitis tools; they come from AMD under their own licenses and are not part of the repository. Two kinds of files are output of these tools: the reports in [`data/v80/util/`](data/v80/util/) and [`data/table8/ooc/`](data/table8/ooc/) keep the notices that Vivado writes into them, and [`hw/host/mock/xsca_v80_hw.h`](hw/host/mock/xsca_v80_hw.h) repeats the register map that Vitis HLS generates for the data mover. The headers `ami*.h` in [`hw/host/mock/`](hw/host/mock/) only declare the calls of the AMI interface that the software model of the card answers. Benchmark instances and solvers are downloaded from their sources and stay under the terms given there.

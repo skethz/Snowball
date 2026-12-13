@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Scaling of the Snowball engine with the number of spins N (Table VIII), on the cycle-level model (model/snowball_model,
+"""Scaling of the Snowball engine with the number of spins N (Fig. 19), on the cycle-level model (model/snowball_model,
 upd 0: one flip per group of 16 and cycle, history-dependent inertia, field latencies 4 / 5 cycles as on the V80, G = N / 16
 groups).
 
@@ -19,7 +19,7 @@ import argparse, json, math, os, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 BIN = os.path.join(ROOT, 'model', 'snowball_model')
-_ap = argparse.ArgumentParser(description='TTS versus N (Table VIII)')
+_ap = argparse.ArgumentParser(description='TTS versus N (Fig. 19)')
 _ap.add_argument('--out', default=os.path.join(HERE, 'out'))
 _ap.add_argument('threads', nargs='?', type=int, default=128)
 _a = _ap.parse_args()

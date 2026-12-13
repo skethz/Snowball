@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Merge the summary.json files of the ablation runs (one per run_ablation.py invocation) into one summary (Table IV) and print
+"""Merge the summary.json files of the ablation runs (one per run_ablation.py invocation) into one summary (Fig. 15) and print
 one line per variant. Every variant must have its held-out result, and the checks of every run must have passed.
 The paths are stored as given (keys of "check", values of "sources").
-usage (from data/table4 to rebuild data/table4/summary.json):
+usage (from data/ablation to rebuild data/ablation/summary.json):
   merge_ablation.py [-o OUT] runs/group_all/summary.json runs/step_history/summary.json runs/step_none_constant/summary.json
 OUT defaults to summary.json in the current folder."""
 import argparse
 import json
 from pathlib import Path
 
-ap = argparse.ArgumentParser(description='Merge ablation summaries (Table IV)')
+ap = argparse.ArgumentParser(description='Merge ablation summaries (Fig. 15)')
 ap.add_argument('-o', '--out', default='summary.json')
 ap.add_argument('files', nargs='+')
 args = ap.parse_args()

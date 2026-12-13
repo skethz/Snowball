@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Table VIII: scalability. Time to solution versus N and versus the field latency L on the cycle-level model; area of one group
+# Fig. 19: scalability. Time to solution versus N and versus the field latency L on the cycle-level model; area of one group
 # versus G (run_ooc.sh, Vivado; only with AREA=1).
-# Output: $OUT (default ./out); compare with data/table8/. Env: OUT, JOBS, NTH, AREA.
+# Output: $OUT (default ./out); compare with data/scaling/. Env: OUT, JOBS, NTH, AREA.
 #
 # Paper data and the commands that produced them:
 #   nscale_summary.json   run_nscale.py 128

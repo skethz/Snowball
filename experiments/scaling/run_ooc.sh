@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Area of one group versus G (Table VIII): out-of-context synthesis, placement and routing of hw/rtl/sbw_cluster.v at 4.0 ns
+# Area of one group versus G (Fig. 19): out-of-context synthesis, placement and routing of hw/rtl/sbw_cluster.v at 4.0 ns
 # for G = 125, 250, 63, 32, 500 (the paper's order), one Vivado at a time; then parse_util.py (group_area.json) and
 # parse_timing.py (timing_slack.json). Needs Vivado 2025.1 with the V80 part xcv80-lsva4737-2MHP-e-S in PATH.
-# Cost: 2-5 min per G, about 20 min for all five. Output: $OUT/ooc (default ./out/ooc); compare with data/table8/.
+# Cost: 2-5 min per G, about 20 min for all five. Output: $OUT/ooc (default ./out/ooc); compare with data/scaling/.
 set -euo pipefail
 cd "$(dirname "$0")"
 HERE=$PWD

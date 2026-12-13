@@ -1,6 +1,6 @@
 # Snowball on Genes, Stocks and DNA
 
-Code and measured data of Section 6 (Applications) of the extended version of the paper: three problems from biology and finance on two further configurations of Snowball for the AMD Alveo V80. Tables 4, 5 and 7 can be printed from the stored data in a second, the experiments can be repeated on the cycle-level model without a card, and the hardware can be built from source.
+Code and measured data of Section 6 (Applications) of the paper: three problems from biology and finance on two further configurations of Snowball for the AMD Alveo V80. Tables 4, 5 and 7 can be printed from the stored data in a second, the experiments can be repeated on the cycle-level model without a card, and the hardware can be built from source.
 
 - [Contents](#contents)
 - [The three problems](#the-three-problems)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gset Max-Cut (Table III and Fig. 13) under one condition for every algorithm.
+"""Gset Max-Cut (Table 2 and Fig. 14) under one condition for every algorithm.
 
 Budget: 4,096 steps per run, where one step evaluates every spin once.
   ReAIM family (SFG MFG SFA MFA ASF AMF ASA): 4,096 iterations (C++ port baselines/reaim_mcp.cpp; each iteration scans the
@@ -41,10 +41,10 @@ SB_COMMON = ['-K', str(STEPS), '-ed', '12', '-L', '4', '-Lf', '5']
 SB_MODE = {'RWA': [], 'RSA': ['-rs', '-m', '8', '-pv', '1']}
 SB_PAT = re.compile(r'best=(-?\d+) mean=\S+ min=(-?\d+) sum=(-?\d+) flips=(\S+) \| tcal=(\S+)s trun=(\S+)s threads=(\d+)')
 
-ap = argparse.ArgumentParser(description='Gset Max-Cut at an equal budget (Table III, Fig. 13)')
+ap = argparse.ArgumentParser(description='Gset Max-Cut at an equal budget (Table 2 and Fig. 14)')
 ap.add_argument('--out', default=os.path.join(HERE, 'out'), help='output folder (default ./out)')
-ap.add_argument('--selected', default=os.path.join(ROOT, 'data', 'table3', 'snowball_selected.json'),
-                help='Snowball setting from select_snowball.py (default: the paper\'s, data/table3/snowball_selected.json)')
+ap.add_argument('--selected', default=os.path.join(ROOT, 'data', 'gset', 'snowball_selected.json'),
+                help='Snowball setting from select_snowball.py (default: the paper\'s, data/gset/snowball_selected.json)')
 ap.add_argument('--trials', type=int, default=int(os.environ.get('TRIALS', 20)), help='runs per instance and algorithm (20)')
 ARGS = ap.parse_args()
 OUT = os.path.abspath(ARGS.out)

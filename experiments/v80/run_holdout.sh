@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Held-out runs of image e on the V80 (Table VI). The configuration of each mode is fixed by data/v80/holdout/selection.json
+# Held-out runs of image e on the V80 (Table 3). The configuration of each mode is fixed by data/v80/holdout/selection.json
 # (mode 0 = roulette wheel, RW: K 7000; mode 1 = random scan, RS: K 10000, M 8 proposals, odd-stride order).
 #   1. bring-up: 16 trials per configuration (IDs 905000-905015) in verify mode (spins read), bit-exact against the CPU reference;
 #   2. per mode: 1,024 held-out trials from ID 940000 on the fast path (trial ID in, flips/H/ID echo out), every trial checked

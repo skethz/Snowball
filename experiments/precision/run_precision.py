@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Coupling-precision experiment (Table V) on the cycle-level model (model/snowball_model, the Snowball rule: one flip per group
+"""Coupling-precision experiment (Fig. 16) on the cycle-level model (model/snowball_model, the Snowball rule: one flip per group
 and cycle, history-dependent inertia, field latencies 4/5, K = 7,000 cycles as the V80 image). Instances from
 instances/gen_precision.py (instances/precision/): the 8-bit Gaussian complete graph (orig = B7) and its reductions to b bit
 planes per sign (B1..B4) and to one bit per coupler (sign, the V80 format).
@@ -23,7 +23,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 BIN = os.path.join(ROOT, 'model', 'snowball_model')
 INSTDIR = os.path.join(ROOT, 'instances', 'precision')
-_ap = argparse.ArgumentParser(description='Coupling precision (Table V)')
+_ap = argparse.ArgumentParser(description='Coupling precision (Fig. 16)')
 _ap.add_argument('--out', default=os.path.join(HERE, 'out'))
 _ap.add_argument('jobs', nargs='?', type=int, default=5)
 _ap.add_argument('threads', nargs='?', type=int, default=8)

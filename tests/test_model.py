@@ -1,4 +1,4 @@
-"""The cycle-level model reproduces held-out runs of the V80 card (Table VI) bit for bit: same signed cut and flip count per run
+"""The cycle-level model reproduces held-out runs of the V80 card (Table 3) bit for bit: same signed cut and flip count per run
 ID. Needs a C++17 compiler and instances/WK2000_1.rud (python3 instances/fetch.py WK2000_1); skipped otherwise."""
 import csv
 import json

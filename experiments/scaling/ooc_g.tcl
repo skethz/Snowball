@@ -1,4 +1,4 @@
-# One group (cluster of 16 spins) out of context at G groups in the system: area vs G for the scaling model (Table VIII).
+# One group (cluster of 16 spins) out of context at G groups in the system: area vs G for the scaling model (Fig. 19).
 # usage: vivado -mode batch -source ooc_g.tcl -tclargs G CH RTL OUTDIR
 #   G groups, CH = 25 (as the image), RTL = hw/rtl/sbw_cluster.v of this repository, reports in OUTDIR/g<G>/
 # Same options as the V80 image (BCAST_REG 1, PRECMP 1, SBW_PRIM); clock 4.0 ns; synthesis, opt, place, route (Vivado 2025.1).

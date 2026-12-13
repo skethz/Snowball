@@ -2,11 +2,11 @@
 """Download the public benchmark instances and check their SHA-256 (SHA256SUMS).
 
   gset/G<k>.txt   Gset graphs of the Stanford collection, https://web.stanford.edu/~yyye/yyye/Gset/G<k>:
-                  G6, G61, G18, G64, G11, G62 (Table III) and G7, G12, G19 (choice of the Snowball setting for Table III).
+                  G6, G61, G18, G64, G11, G62 (Table 2) and G7, G12, G19 (choice of the Snowball setting for Table 2).
                   The files are stored in a normalized form: one line per row, fields separated by one space, LF line ends,
                   final newline. (The Stanford files differ only in white space: G61 has CRLF line ends.) All readers in this
                   repository split on white space, so the normalized files give the same results.
-  WK2000_1.rud    complete graph K_2000 with +-1 weights (Tables IV, V, VIII), from https://github.com/hariby/SA-complete-graph
+  WK2000_1.rud    complete graph K_2000 with +-1 weights (Figs. 15, 16 and 19), from https://github.com/hariby/SA-complete-graph
                   (MIT license), pinned to commit 9a236ea2cfc387aac4ddbef683c8b2be35adcc17; stored byte for byte.
 
 usage: fetch.py [--from DIR] [--dry-run] [gset | WK2000_1 | G<k> ...]   (default: everything)

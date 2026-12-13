@@ -1,4 +1,4 @@
-// reaim_mcp.cpp: the ReAIM-family Max-Cut algorithms SFG, MFG, SFA, MFA, ASF, AMF, ASA (baselines of Table III and Fig. 13).
+// reaim_mcp.cpp: the ReAIM-family Max-Cut algorithms SFG, MFG, SFA, MFA, ASF, AMF, ASA (baselines of Table 2 and Fig. 14).
 // A line-by-line C++ port of a Python implementation of these algorithms: same candidate rules, k = 16 for the multi-flip
 // variants, linear T schedule 1.0 -> 0.1, best cut checked every 16 iterations, same ASA phase lengths. Only the random number
 // generator differs (mt19937_64 instead of Python's random.Random), so single trials differ from the Python code but the

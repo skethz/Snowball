@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Complete graph K_N with i.i.d. uniform +-1 weights (as WK2000_1), written as .rud ("n m", then "i j w", 1-based).
-Table VIII uses K1000, K4000, K8000 with seed 20261127 + N (generate.sh; SHA-256 in SHA256SUMS).
+Fig. 19 uses K1000, K4000, K8000 with seed 20261127 + N (generate.sh; SHA-256 in SHA256SUMS).
 usage: gen_complete.py N seed out.rud"""
 import random, sys
 N, seed, out = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]

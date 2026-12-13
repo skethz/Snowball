@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Summarize run_equal.py: DIR/summary.csv (per instance and method) and the tables of Table III and Fig. 13 on stdout.
+"""Summarize run_equal.py: DIR/summary.csv (per instance and method) and the values of Table 2 and Fig. 14 on stdout.
 
 time_s per method = mean wall time of one run (solve only). For Snowball (RWA = roulette-wheel, RSA = random scan), time_s adds
 the one-off schedule calibration (16 runs, median of 3 repetitions) divided by the 20 runs of the instance, and run_s / calib_s
@@ -8,7 +8,7 @@ and initial gains).
 Optional (--port-check FILE): the C++ port of the ReAIM family against runs of a Python implementation (csv with columns
 instance, algorithm, best_value (unsigned), elapsed_s; same settings, 20 trials, other random numbers): mean best cut and a
 two-sided Mann-Whitney test per instance and algorithm.
-usage: summarize.py [DIR] [--port-check FILE]   (DIR with trials.csv, calib.csv, tabu_setup.csv; default data/table3)
+usage: summarize.py [DIR] [--port-check FILE]   (DIR with trials.csv, calib.csv, tabu_setup.csv; default data/gset)
 """
 import argparse, csv, math, os, statistics as st, sys
 from collections import defaultdict
@@ -16,7 +16,7 @@ from collections import defaultdict
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 ap = argparse.ArgumentParser(description='Summary of run_equal.py')
-ap.add_argument('dir', nargs='?', default=os.path.join(ROOT, 'data', 'table3'))
+ap.add_argument('dir', nargs='?', default=os.path.join(ROOT, 'data', 'gset'))
 ap.add_argument('--port-check', help='trials of the Python ReAIM implementation (optional)')
 ARGS = ap.parse_args()
 DATA = os.path.abspath(ARGS.dir)   # folder with trials.csv, calib.csv, tabu_setup.csv

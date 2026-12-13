@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Regenerate Tables III-VIII of the paper from the data in data/ and print them as Markdown.
+"""Regenerate Tables 2 and 3 of the paper and the values plotted in Figs. 15, 16, 18 and 19 from the data in data/,
+printed as Markdown tables.
 
-usage: python3 tools/tables.py [III IV V VI VII VIII]   (default: all tables)
+usage: python3 tools/tables.py [gset ablation precision comparison hardware scaling]   (default: all)
 
-Each table is built by a function that returns (header, rows) with the numbers formatted as in the paper;
+Each item is built by a function that returns (header, rows) with the numbers formatted as in the paper;
 tests/test_tables.py compares them with the published values."""
 import csv
 import json
@@ -36,25 +37,25 @@ def _int(x):
     return f'{int(round(x)):,}'
 
 
-# ---------------------------------------------------------------- Table III: best signed cut on Gset (and Fig. 13: time)
+# ---------------------------------------------------------------- Table 2: best signed cut on Gset (and Fig. 14: time)
 def gset_summary():
-    with open(DATA / 'table3' / 'summary.csv', newline='') as f:
+    with open(DATA / 'gset' / 'summary.csv', newline='') as f:
         return {(r['instance'], r['method']): r for r in csv.DictReader(f)}
 
 
-def table3():
+def gset_table():
     s = gset_summary()
     header = [''] + [LABEL.get(m, m) for m in METHODS]
     return header, [[g] + [s[g, m]['best'] for m in METHODS] for g in INSTANCES]
 
 
-# ---------------------------------------------------------------- Table IV: ablation on K2000 (cycle-level model)
+# ---------------------------------------------------------------- Fig. 15: ablation on K2000 (cycle-level model)
 UPDATES = [('step', 'One'), ('all', 'All'), ('group', 'One per group')]
 INERTIA = ['none', 'constant', 'history']
 
 
-def table4():
-    v = _json('table4/summary.json')['variants']
+def ablation_table():
+    v = _json('ablation/summary.json')['variants']
     rows = []
     for u, ulab in UPDATES:
         for j, i in enumerate(INERTIA):
@@ -64,12 +65,12 @@ def table4():
     return ['Flips per cycle', 'Inertia', 'K', 'P_a', 't_a [ms]', 'TTS [ms]', '95% CI'], rows
 
 
-# ---------------------------------------------------------------- Table V: coupling precision (cycle-level model)
+# ---------------------------------------------------------------- Fig. 16: coupling precision (cycle-level model)
 PRECISION = [('sign', '±1 (V80)', 1), ('B1', '1', 2), ('B2', '2', 4), ('B3', '3', 6), ('B4', '4', 8), ('orig', '7 (8-bit)', 14)]
 
 
-def table5():
-    d = _json('table5/precision_summary.json')['inst']
+def precision_table():
+    d = _json('precision/precision_summary.json')['inst']
     rows = []
     for key, lab, mem in PRECISION:
         r = d[key]
@@ -79,9 +80,9 @@ def table5():
     return ['Planes per sign', 'Memories', 'Mean cut [%]', 'P_a', 'TTS [ms]', '95% CI'], rows
 
 
-# ---------------------------------------------------------------- Table VI: TTS(0.99) on K2000, Snowball on the V80
+# ---------------------------------------------------------------- Table 3: TTS(0.99) on K2000, Snowball on the V80
 V80_RUNS = {'RW': 'v80/holdout/rw', 'RS': 'v80/holdout/rs'}
-PUBLISHED = [   # values taken from the cited publications (Table VI): t_a [ms], P_a, TTS(0.99) [ms]
+PUBLISHED = [   # values taken from the cited publications (Table 3): t_a [ms], P_a, TTS(0.99) [ms]
     ('Neal (CPU)', 4610, 0.38, 44413), ('Neal (CPU)', 5646, 0.77, 17693), ('CIM (optics)', 5, 0.02, 1139.74),
     ('SB (FPGA)', 0.5, 0.04, 56.14), ('STATICA (ASIC, simulator)', 0.13, 0.07, 8.23),
     ('STATICA (ASIC, simulator)', 0.48, 0.77, 1.5), ('ReAIM (ASIC, simulator)', 0.15, 0.47, 1.11),
@@ -100,7 +101,7 @@ def v80_mode(mode):
                 e2e=st.mean(r['total_us'] for r in runs) / 1e3, exact=all(r['exact'] for r in runs))
 
 
-def table6():
+def comparison_table():
     m = {x: v80_mode(x) for x in ('RW', 'RS')}
     rows = [[name, f'{ta:g}', f'{p:g}', f'{t:g}'] for name, ta, p, t in PUBLISHED]
     for x in ('RW', 'RS'):
@@ -111,14 +112,14 @@ def table6():
 
 
 def speedups():
-    """TTS(0.99) speedups of Snowball (Fig. 1 and Section V-B5), three significant digits."""
+    """TTS(0.99) speedups of Snowball (Fig. 1 and Section 5.2.5), three significant digits."""
     m = {x: v80_mode(x)['tts'] for x in ('RW', 'RS')}
     ref = {'Neal': 17693, 'ReAIM': 0.68, 'STATICA': 1.5}
     return {f'{x} vs {r}': f'{float(f"{t / m[x]:.3g}"):,g}' for x in m for r, t in ref.items()}
 
 
-# ---------------------------------------------------------------- Table VII: time, power and energy per mode on the V80
-def table7():
+# ---------------------------------------------------------------- Fig. 18: time, power and energy per mode on the V80
+def hardware_table():
     m = {x: v80_mode(x) for x in ('RW', 'RS')}
     p = _json('v80/power/power_summary.json')
     idle = p['e_idle_mean_w']
@@ -137,13 +138,13 @@ def table7():
     return ['', 'RW', 'RS'], rows
 
 
-# ---------------------------------------------------------------- Table VIII: scaling with the number of spins
+# ---------------------------------------------------------------- Fig. 19: scaling with the number of spins
 SCALE = [('K1000', 1000), ('WK2000_1', 2000), ('K4000', 4000), ('K8000', 8000)]
 
 
-def table8():
-    area = {r['G']: r['util'] for r in _json('table8/group_area.json')['rows']}
-    nsc = _json('table8/nscale_summary.json')['inst']
+def scaling_table():
+    area = {r['G']: r['util'] for r in _json('scaling/group_area.json')['rows']}
+    nsc = _json('scaling/nscale_summary.json')['inst']
     rows = []
     for key, n in SCALE:
         d = nsc[key]
@@ -155,13 +156,13 @@ def table8():
 
 
 def scaling_facts():
-    """Area model and field-latency results stated with Table VIII (Section V-B7)."""
-    a = _json('table8/group_area.json')
+    """Area model and field-latency results stated with Fig. 19 (Section 5.2.7)."""
+    a = _json('scaling/group_area.json')
     lut, ff = a['fits']['lut'], a['fits']['ff']
-    lat = _json('table8/latency.json')['lat']
+    lat = _json('scaling/latency.json')['lat']
     cyc = {L: lat[L]['holdout']['tts_ms'] * CLOCK_MHZ * 1e3 for L in lat}
-    slack = {r['G']: r['wns_ns'] for r in _json('table8/timing_slack.json')['rows']}
-    img_groups, img_total, dev_lut = 981272, 1029392, 2574208   # LUTs: 125 groups of the image, whole image, XCV80 (Table I)
+    slack = {r['G']: r['wns_ns'] for r in _json('scaling/timing_slack.json')['rows']}
+    img_groups, img_total, dev_lut = 981272, 1029392, 2574208   # LUTs: 125 groups of the image, whole image, whole XCV80
 
     def n_max(m):   # largest N = 16 G with G (a + m b G) LUTs within what the rest of the image leaves on the device
         aa, bb, room = lut['a'], m * lut['b'], dev_lut - (img_total - img_groups)
@@ -177,14 +178,15 @@ def scaling_facts():
     }
 
 
-TABLES = {'III': table3, 'IV': table4, 'V': table5, 'VI': table6, 'VII': table7, 'VIII': table8}
+TABLES = {'gset': gset_table, 'ablation': ablation_table, 'precision': precision_table, 'comparison': comparison_table,
+          'hardware': hardware_table, 'scaling': scaling_table}
 TITLES = {
-    'III': 'Table III. Best signed cut of 20 runs on Gset, all algorithms at 4,096 steps',
-    'IV': 'Table IV. Ablation on K2000 (roulette-wheel mode, cycle-level model, 1,024 held-out runs per row)',
-    'V': 'Table V. Effect of coupling precision (cycle-level model, 8-bit Gaussian couplings)',
-    'VI': 'Table VI. TTS(0.99) on K2000 (published values and Snowball on the V80; in brackets: unrounded)',
-    'VII': 'Table VII. Snowball on the AMD Alveo V80 at 250 MHz: time, power and energy per mode',
-    'VIII': 'Table VIII. Scaling with the number of spins (area: one group out of context; time: cycle-level model)',
+    'gset': 'Table 2. Best signed cut of 20 runs on Gset, all algorithms at 4,096 steps',
+    'ablation': 'Fig. 15. Ablation on K2000 (roulette-wheel mode, cycle-level model, 1,024 held-out runs per row)',
+    'precision': 'Fig. 16. Effect of coupling precision (cycle-level model, 8-bit Gaussian couplings)',
+    'comparison': 'Table 3. TTS(0.99) on K2000 (published values and Snowball on the V80; in brackets: unrounded)',
+    'hardware': 'Fig. 18. Snowball on the AMD Alveo V80 at 250 MHz: time, power and energy per mode',
+    'scaling': 'Fig. 19. Scaling with the number of spins (area: one group out of context; time: cycle-level model)',
 }
 
 
@@ -197,9 +199,9 @@ def main(names):
     for name in names or TABLES:
         print(f'### {TITLES[name]}\n')
         print(markdown(*TABLES[name]()))
-        if name == 'VI':
+        if name == 'comparison':
             print('\nSpeedups of TTS(0.99):', json.dumps(speedups()))
-        if name == 'VIII':
+        if name == 'scaling':
             print('\n' + json.dumps(scaling_facts(), indent=1, ensure_ascii=False))
         print()
 

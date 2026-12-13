@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Board power of image e from the V80 sensors (ami_tool sensors, read through the AMC) while the engine is idle and while it runs
-# back to back as in the TTS measurement (fast path, host loop of host_sca_timing_e) (Table VII):
+# back to back as in the TTS measurement (fast path, host loop of host_sca_timing_e) (Fig. 18):
 #   e_idle0  image e idle, 30 s
 #   rw_load  RW (K 7000, schedule p_K7000_l3.2_T28, history 12): 700,000 back-to-back fast-path runs from ID 970000000
 #   e_idle1  idle, 20 s

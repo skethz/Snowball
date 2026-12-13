@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Host-side launch timing of image e versus the run length K (Fig. 14, Table VII): RW schedule p_K7000_l3.2_T28 (history 12),
+# Host-side launch timing of image e versus the run length K (Figs. 17 and 18): RW schedule p_K7000_l3.2_T28 (history 12),
 # 64 fast-path launches per K (IDs 960000-960063), then 4 verify-mode launches per K checked against the fast launches and,
 # bit for bit, against the CPU reference. One JSON line per launch (and one for the graph load) in OUTDIR/timing.jsonl.
 # usage: run_timing.sh OUTDIR     (environment: see common.sh)

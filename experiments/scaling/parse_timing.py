@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Worst setup slack of each out-of-context run (Table VIII): the first data row of the Design Timing Summary of
+"""Worst setup slack of each out-of-context run (Fig. 19): the first data row of the Design Timing Summary of
 DIR/g<G>/timing.rpt (the first line that starts with two decimal numbers: WNS and TNS in ns), plus the worst hold slack of the
 same row and the clock period of the Clock Summary. Writes DIR/timing_slack.json (or -o FILE) and prints one line per G.
 usage: parse_timing.py DIR [-o FILE]"""

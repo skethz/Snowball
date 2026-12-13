@@ -1,7 +1,7 @@
 // snowball_model.cpp: cycle-level software model of the Snowball engine for any graph with integer weights.
 // With N = 2,000 and a complete +-1 graph it equals the formal reference model sbw_ref.hpp (the V80 hardware) bit for bit
 // (validate.sh). It adds any N and sparse graphs, the calibration of the history-dependent inertia, two other update rules
-// (ablation) and wider threshold registers (coupling precision). One source for Tables III, IV, V and VIII.
+// (ablation) and wider threshold registers (coupling precision). One source for Table 2 and Figs. 15, 16 and 19.
 //
 // Engine (identical to sbw::run of sbw_ref.hpp except for the graph storage and the spin count):
 //   N arbitrary, G = ceil(N/16) groups of GS = 16 consecutive spins, N_pad = 16 G; padding spins (index >= N) never say

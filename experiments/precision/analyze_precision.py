@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Summary of the coupling-precision experiment (Table V) from the output of run_precision.py (summary.json, tune/, holdout/).
+"""Summary of the coupling-precision experiment (Fig. 16) from the output of run_precision.py (summary.json, tune/, holdout/).
 Reference: the best cut on the original couplings over every run (tuning and holdout). For each instance: held-out mean cut /
 reference, the fraction of held-out runs within EPS of the reference, and TTS(0.99) to that target with
 t_a = (7000 + 435.68) / 250 MHz (Clopper-Pearson 95% interval). Writes DIR/precision_summary.json (or -o FILE).
-usage: analyze_precision.py [EPS] [DIR] [-o FILE]   (EPS default 0.01, as in the paper; DIR default data/table5)"""
+usage: analyze_precision.py [EPS] [DIR] [-o FILE]   (EPS default 0.01, as in the paper; DIR default data/precision)"""
 import argparse
 import csv
 import glob
@@ -13,13 +13,13 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-_ap = argparse.ArgumentParser(description='Summary of the coupling-precision experiment (Table V)')
+_ap = argparse.ArgumentParser(description='Summary of the coupling-precision experiment (Fig. 16)')
 _ap.add_argument('eps', nargs='?', type=float, default=0.01)
-_ap.add_argument('dir', nargs='?', default=os.path.join(HERE, '..', '..', 'data', 'table5'))
+_ap.add_argument('dir', nargs='?', default=os.path.join(HERE, '..', '..', 'data', 'precision'))
 _ap.add_argument('-o', '--out')
 _a = _ap.parse_args()
 here = os.path.abspath(_a.dir)
-# Clopper-Pearson interval: the functions of ../table4_ablation/run_ablation.py
+# Clopper-Pearson interval: the functions of ../ablation/run_ablation.py
 def binom_cdf(k, n, p):   # P(X <= k)
     if p <= 0: return 1.0
     if p >= 1: return 0.0 if k < n else 1.0

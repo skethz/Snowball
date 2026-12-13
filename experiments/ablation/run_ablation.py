@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""K2000 ablation (Table IV) under one condition (roulette-wheel mode, target signed cut >= 33,000 on WK2000_1, final state).
+"""K2000 ablation (Fig. 15) under one condition (roulette-wheel mode, target signed cut >= 33,000 on WK2000_1, final state).
 
 Every variant runs on the same engine model (model/snowball_model, bit-exact with the V80 board for upd 0), the same clock
 (250 MHz, t_a = (K + 435.68) / 250 MHz, 435.68 cycles = mean run overhead of the 1,024 held-out board runs in roulette-wheel
@@ -38,7 +38,7 @@ BIN = os.path.join(ROOT, 'model', 'snowball_model')
 G = os.path.join(ROOT, 'instances', 'WK2000_1.rud')
 SCHED_D = os.path.join(ROOT, 'data', 'v80', 'sched', 'p_K7000_l3.2_T28.txt')   # the V80 schedule (K 7000, T 28 -> 5, q 6, lambda 3.2)
 TARGET, OVH, CLK = 33000, 435.68, 250e6
-_ap = argparse.ArgumentParser(description='K2000 ablation (Table IV)')
+_ap = argparse.ArgumentParser(description='K2000 ablation (Fig. 15)')
 _ap.add_argument('--out', default=os.path.join(HERE, 'out'))
 _ap.add_argument('jobs', nargs='?', type=int, default=8)
 _ap.add_argument('threads', nargs='?', type=int, default=16)

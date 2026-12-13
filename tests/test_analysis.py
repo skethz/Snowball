@@ -25,27 +25,27 @@ class Summaries(unittest.TestCase):
     def same(self, a, b):
         self.assertEqual(Path(a).read_bytes(), Path(b).read_bytes(), f'{a} differs from {b}')
 
-    def test_table3_summary(self):
+    def test_gset_summary(self):
         for f in ('trials.csv', 'calib.csv', 'tabu_setup.csv'):
-            shutil.copy(DATA / 'table3' / f, self.tmp)
-        run(EXP / 'table3_gset' / 'summarize.py', self.tmp)
-        self.same(self.tmp / 'summary.csv', DATA / 'table3' / 'summary.csv')
+            shutil.copy(DATA / 'gset' / f, self.tmp)
+        run(EXP / 'gset' / 'summarize.py', self.tmp)
+        self.same(self.tmp / 'summary.csv', DATA / 'gset' / 'summary.csv')
 
-    def test_table4_merge(self):
+    def test_ablation_merge(self):
         runs = ['runs/group_all/summary.json', 'runs/step_history/summary.json', 'runs/step_none_constant/summary.json']
-        run(EXP / 'table4_ablation' / 'merge_ablation.py', '-o', self.tmp / 'summary.json', *runs, cwd=DATA / 'table4')
-        self.same(self.tmp / 'summary.json', DATA / 'table4' / 'summary.json')
+        run(EXP / 'ablation' / 'merge_ablation.py', '-o', self.tmp / 'summary.json', *runs, cwd=DATA / 'ablation')
+        self.same(self.tmp / 'summary.json', DATA / 'ablation' / 'summary.json')
 
-    def test_table5_precision(self):
-        run(EXP / 'table5_precision' / 'analyze_precision.py', '0.01', DATA / 'table5', '-o', self.tmp / 'p.json')
-        self.same(self.tmp / 'p.json', DATA / 'table5' / 'precision_summary.json')
+    def test_precision(self):
+        run(EXP / 'precision' / 'analyze_precision.py', '0.01', DATA / 'precision', '-o', self.tmp / 'p.json')
+        self.same(self.tmp / 'p.json', DATA / 'precision' / 'precision_summary.json')
 
-    def test_table8_area_and_slack(self):
-        shutil.copytree(DATA / 'table8' / 'ooc', self.tmp / 'ooc')
-        run(EXP / 'table8_scaling' / 'parse_util.py', self.tmp / 'ooc')
-        run(EXP / 'table8_scaling' / 'parse_timing.py', self.tmp / 'ooc')
-        self.same(self.tmp / 'ooc' / 'group_area.json', DATA / 'table8' / 'group_area.json')
-        self.same(self.tmp / 'ooc' / 'timing_slack.json', DATA / 'table8' / 'timing_slack.json')
+    def test_scaling_area_and_slack(self):
+        shutil.copytree(DATA / 'scaling' / 'ooc', self.tmp / 'ooc')
+        run(EXP / 'scaling' / 'parse_util.py', self.tmp / 'ooc')
+        run(EXP / 'scaling' / 'parse_timing.py', self.tmp / 'ooc')
+        self.same(self.tmp / 'ooc' / 'group_area.json', DATA / 'scaling' / 'group_area.json')
+        self.same(self.tmp / 'ooc' / 'timing_slack.json', DATA / 'scaling' / 'timing_slack.json')
 
     def test_table7_power(self):
         run(EXP / 'v80' / 'analyze_power.py', DATA / 'v80' / 'power', '--out', self.tmp / 'power.json')

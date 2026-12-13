@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One Snowball setting per mode for all Gset test instances of Table III, chosen on three other Gset instances.
+"""One Snowball setting per mode for all Gset test instances of Table 2, chosen on three other Gset instances.
 
 The other algorithms use one setting for all instances; so does Snowball. A 36-point grid (T0, T1, q in units of
 sigma = sqrt(2|E|/N), lambda) is scored on G7 (random, +-1), G12 (toroidal, +-1) and G19 (planar, +-1): the same three graph
@@ -24,7 +24,7 @@ PAT = re.compile(r'\| n=(\d+) id0=(\d+) best=(-?\d+) mean=(\S+) min=(-?\d+) sum=
 
 
 def main():
-    ap = argparse.ArgumentParser(description='Snowball setting for Table III')
+    ap = argparse.ArgumentParser(description='Snowball setting for Table 2')
     ap.add_argument('--out', default=os.path.join(HERE, 'out'))
     out_dir = os.path.abspath(ap.parse_args().out); os.makedirs(out_dir, exist_ok=True)
     rows, sel = [], {}

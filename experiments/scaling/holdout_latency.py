@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Re-run the held-out measurement (1,024 starts, IDs 940000..) of the selected configuration of every latency in a latency
-summary (default data/table8/latency.json) with the commands of run_latency2.py, and compare successes, mean cut and flips.
-This checks the latency rows of Table VIII without repeating the selection search (whose path for L = 8 and 16 depended on
+summary (default data/scaling/latency.json) with the commands of run_latency2.py, and compare successes, mean cut and flips.
+This checks the latency rows of Fig. 19 without repeating the selection search (whose path for L = 8 and 16 depended on
 interrupted earlier runs, see run.sh). Cost: ~1 core-h for the three latencies.
 usage: holdout_latency.py [--json FILE] [--out DIR] [threads]   (writes DIR/lat/L<L>/holdout.csv, default DIR ./out_holdout)"""
 import argparse
@@ -11,8 +11,8 @@ import sys
 
 import run_latency2 as rl
 
-ap = argparse.ArgumentParser(description='Held-out check of the latency selections (Table VIII)')
-ap.add_argument('--json', default=os.path.join(rl.ROOT, 'data', 'table8', 'latency.json'))
+ap = argparse.ArgumentParser(description='Held-out check of the latency selections (Fig. 19)')
+ap.add_argument('--json', default=os.path.join(rl.ROOT, 'data', 'scaling', 'latency.json'))
 ap.add_argument('--out', default=os.path.join(rl.HERE, 'out_holdout'))
 ap.add_argument('threads', nargs='?', type=int, default=os.cpu_count())
 a = ap.parse_args()

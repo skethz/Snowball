@@ -92,7 +92,7 @@ class Readme(unittest.TestCase):
         spec = importlib.util.spec_from_file_location('paper_tables', APP.parent / 'tools' / 'tables.py')
         paper = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(paper)
-        self.assertIn('(0.0384,', next(r for r in paper.table6()[1] if 'RW' in r[0])[-1])
+        self.assertIn('(0.0384,', next(r for r in paper.comparison_table()[1] if 'RW' in r[0])[-1])
         self.assertIn('**0.0384 ms**', self.abstract)
         self.assertIn(f"**{paper.speedups()['RW vs ReAIM']}×**", self.abstract)
 

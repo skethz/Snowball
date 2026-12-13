@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Coupling-precision instances: one 2,000-spin complete graph with Gaussian couplings at 8-bit precision and its reductions.
   orig  w = clamp(round(32 g), -127, 127), g ~ N(0, 1) i.i.d. per pair i < j (random.Random(20261127).gauss)
-  B<b>  b bit planes per sign (the bit-plane representation of Section IV): w_b = clamp(round(s_b w), -(2^b - 1), 2^b - 1) with the
+  B<b>  b bit planes per sign (the bit-plane representation of Section 4.2.4): w_b = clamp(round(s_b w), -(2^b - 1), 2^b - 1) with the
         scale s_b that minimizes sum (w - w_b / s_b)^2 (scan over s); B7 = orig (s = 1)
   sign  one bit per coupler, as the V80 image: w = +1 / -1 by the sign of g (no zero weight)
 All files list the pairs in the same order ("n m", then "i j w", 1-based), so the cut of any final state can be scored on orig.
-Writes <name>.rud and meta.json (scale, RMS coupling, zero fraction, max |w|) for Table V (generate.sh; SHA-256 in SHA256SUMS).
+Writes <name>.rud and meta.json (scale, RMS coupling, zero fraction, max |w|) for Fig. 16 (generate.sh; SHA-256 in SHA256SUMS).
 Python 3.6 compatible. usage: gen_precision.py [outdir]"""
 import json
 import math

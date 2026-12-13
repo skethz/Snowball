@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Regenerate Fig. 13 (CPU time per run on Gset) and Fig. 14 (time per run on the V80 versus the run length K) from data/.
+"""Regenerate Fig. 14 (CPU time per run on Gset) and Fig. 17 (time per run on the V80 versus the run length K) from data/.
 
 usage: python3 tools/figures.py [OUT_DIR]   (default: results/)
 
-Also prints the launch-time values stated with Fig. 14 in Section V-B6."""
+Also prints the launch-time values stated with Fig. 17 in Section 5.2.6."""
 import json
 import statistics as st
 import sys
@@ -21,7 +21,7 @@ plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 9, 'font.weight'
 COLORS = ['#d9d9d9', '#b0b0b0', '#525252', '#bcbddc', '#756bb1', '#a1d99b', '#fdd0a2', '#fd8d3c', '#c6dbef', '#4f8fd0', '#1f3fbf']
 
 
-def fig13(out):
+def runtime_figure(out):
     """Mean CPU time of one run per instance and algorithm (log scale). Snowball's bars include its schedule calibration
     divided by the 20 runs."""
     s = gset_summary()
@@ -44,7 +44,7 @@ def fig13(out):
     fig.legend(*ax.get_legend_handles_labels(), ncol=11, fontsize=7.6, frameon=False, loc='lower left', mode='expand',
                bbox_to_anchor=(0.0, 0.87, 1.0, 0.1), bbox_transform=fig.transFigure, handlelength=0.9, handletextpad=0.25,
                columnspacing=0.3, borderaxespad=0.0, borderpad=0.0)
-    fig.savefig(out / 'fig13_gset_runtime.pdf')
+    fig.savefig(out / 'gset_runtime.pdf')
     plt.close(fig)
     return {g: {LABEL.get(m, m): round(float(s[g, m]['time_s']) * 1e3, 2) for m in METHODS} for g in INSTANCES}
 
@@ -56,7 +56,7 @@ def launch_runs():
     return graph, runs
 
 
-def fig14(out):
+def launch_figure(out):
     """Device time (cycle counter) and end-to-end time of one run versus K, roulette-wheel mode, 64 runs per K."""
     graph, runs = launch_runs()
     ks = sorted({r['K'] for r in runs})
@@ -66,7 +66,7 @@ def fig14(out):
     fig, ax = plt.subplots(figsize=(5.0, 1.75))
     ax.plot(ks, e2e, '-s', color='black', ms=4, lw=1.4, label='End-to-end (host, per run)')
     ax.plot(ks, dev, '--o', color='black', ms=4, lw=1.4, mfc='white', label='Device (cycle counter)')
-    for k, name in ((7000, 'RW'), (10000, 'RS')):   # run lengths of Table VI
+    for k, name in ((7000, 'RW'), (10000, 'RS')):   # run lengths of Table 3
         ax.axvline(k, color='black', ls=':', lw=0.9)
         ax.text(k * 1.04, 0.04, name, fontsize=7.5, va='bottom', ha='left', transform=ax.get_xaxis_transform())
     ax.set_xscale('log')
@@ -77,7 +77,7 @@ def fig14(out):
     ax.legend(fontsize=7.5, frameon=True, loc='upper left', ncol=2)
     ax.grid(which='both', color='0.88', lw=0.5)
     fig.tight_layout(pad=0.2)
-    fig.savefig(out / 'fig14_launch_time.pdf')
+    fig.savefig(out / 'launch_time.pdf')
     plt.close(fig)
 
     ovh = [r['cycles'] - r['K'] for r in runs]
@@ -99,6 +99,6 @@ def fig14(out):
 if __name__ == '__main__':
     out = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'results'
     out.mkdir(parents=True, exist_ok=True)
-    print('Fig. 13, mean CPU time per run [ms]:', json.dumps(fig13(out), indent=1))
-    print('Fig. 14 and Section V-B6:', json.dumps(fig14(out), indent=1, ensure_ascii=False))
+    print('Fig. 14, mean CPU time per run [ms]:', json.dumps(runtime_figure(out), indent=1))
+    print('Fig. 17 and Section 5.2.6:', json.dumps(launch_figure(out), indent=1, ensure_ascii=False))
     print(f'figures written to {out}')

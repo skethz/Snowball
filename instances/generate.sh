@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Generate the synthetic instances and check them against SHA256SUMS.
-#   complete/K1000.rud, K4000.rud, K8000.rud   complete graphs, uniform +-1 weights, seed 20261127 + N (Table VIII), 0.5 GB
-#   precision/{orig,sign,B1,B2,B3,B4}.rud      Gaussian 8-bit couplings on K_2000 and their reductions, seed 20261127 (Table V),
-#   precision/meta.json                        0.14 GB; meta.json is also data/table5/meta.json
+#   complete/K1000.rud, K4000.rud, K8000.rud   complete graphs, uniform +-1 weights, seed 20261127 + N (Fig. 19), 0.5 GB
+#   precision/{orig,sign,B1,B2,B3,B4}.rud      Gaussian 8-bit couplings on K_2000 and their reductions, seed 20261127 (Fig. 16),
+#   precision/meta.json                        0.14 GB; meta.json is also data/precision/meta.json
 # About 1 min in total. usage: generate.sh [complete] [precision]   (default: both)
 set -euo pipefail
 cd "$(dirname "$0")"

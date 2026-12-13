@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Field latency (Table VIII) on the cycle-level model: K_2000 (WK2000_1), Snowball's update (one flip per group and cycle,
-history-dependent inertia), target cut 33,000, under the selection of the ablation (../table4_ablation/run_ablation.py, variant
+"""Field latency (Fig. 19) on the cycle-level model: K_2000 (WK2000_1), Snowball's update (one flip per group and cycle,
+history-dependent inertia), target cut 33,000, under the selection of the ablation (../ablation/run_ablation.py, variant
 group_history): full grid K x T0 x T1 x q x lambda on 256 tuning starts (IDs 900000..), smallest estimated TTS(0.99) with
 t_a = (K + 435.68) / 250 MHz, lists extended while the selection is on an edge, then 1,024 held-out starts (IDs 940000..).
 Only the field latency changes: flips reach the spins of the same half of the groups after L cycles and the other half after
@@ -121,7 +121,7 @@ def neighbourhood(Ls, best):
 
 def parse_args():
     global JOBS, NTH, LATS, OUT
-    ap = argparse.ArgumentParser(description='Field latency (Table VIII)')
+    ap = argparse.ArgumentParser(description='Field latency (Fig. 19)')
     ap.add_argument('--out', default=OUT)
     ap.add_argument('jobs', nargs='?', type=int, default=JOBS)
     ap.add_argument('threads', nargs='?', type=int, default=NTH)

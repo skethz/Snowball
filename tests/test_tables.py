@@ -1,4 +1,4 @@
-"""The tables, figures and stated values regenerated from data/ equal the published ones (arXiv:2601.21058v2)."""
+"""The tables, figures and stated values regenerated from data/ equal the published ones (arXiv:2601.21058v3)."""
 import statistics as st
 import sys
 import unittest
@@ -19,8 +19,8 @@ class Stats(unittest.TestCase):
 
 
 class Tables(unittest.TestCase):
-    def test_table3_gset(self):
-        rows = T.table3()[1]
+    def test_gset(self):
+        rows = T.gset_table()[1]
         self.assertEqual(rows, [
             ['G6', '2142', '2162', '2116', '2176', '2130', '2175', '1906', '2178', '2172', '2175', '2176'],
             ['G61', '2512', '4397', '4773', '5554', '4741', '5535', '4311', '5768', '5220', '5698', '5715'],
@@ -30,7 +30,7 @@ class Tables(unittest.TestCase):
             ['G62', '632', '832', '4220', '4712', '4234', '4712', '4636', '4832', '4474', '4784', '4786']])
 
     def test_gset_text(self):
-        """Section V-B1: Neal's time relative to Snowball's model, calibration share of Snowball's bars, Tabu setup share."""
+        """Section 5.2.1: Neal's time relative to Snowball's model, calibration share of Snowball's bars, Tabu setup share."""
         s = T.gset_summary()
         t = lambda g, m: float(s[g, m]['time_s'])
         ratio = [t(g, 'Neal') / min(t(g, 'RWA'), t(g, 'RSA')) for g in T.INSTANCES]
@@ -40,8 +40,8 @@ class Tables(unittest.TestCase):
         self.assertEqual(f'{100 * min(cal):.0f}–{100 * max(cal):.0f}', '49–51')
         self.assertEqual(f'{100 * min(tabu):.0f}–{100 * max(tabu):.0f}', '54–89')
 
-    def test_table4_ablation(self):
-        rows = [r[2:] for r in T.table4()[1]]
+    def test_ablation(self):
+        rows = [r[2:] for r in T.ablation_table()[1]]
         self.assertEqual(rows, [
             ['560,000', '0.873', '2.24', '5.00', '4.62–5.42'],
             ['784,000', '0.974', '3.14', '3.97', '3.57–4.42'],
@@ -53,8 +53,8 @@ class Tables(unittest.TestCase):
             ['14,000', '0.941', '0.0577', '0.0937', '0.0858–0.103'],
             ['7,000', '0.980', '0.0297', '0.0348', '0.0310–0.0391']])
 
-    def test_table5_precision(self):
-        rows = [r[1:] for r in T.table5()[1]]
+    def test_precision(self):
+        rows = [r[1:] for r in T.precision_table()[1]]
         self.assertEqual(rows, [
             ['1', '78.09', '0.000', '∞', '38.0–∞'],
             ['2', '89.07', '0.000', '∞', '38.0–∞'],
@@ -63,24 +63,24 @@ class Tables(unittest.TestCase):
             ['8', '99.37', '0.875', '0.0659', '0.0609–0.0714'],
             ['14', '99.44', '0.915', '0.0556', '0.0511–0.0605']])
 
-    def test_table6_v80(self):
+    def test_comparison_table(self):
         rw, rs = T.v80_mode('RW'), T.v80_mode('RS')
         self.assertEqual((rw['K'], rw['n'], rw['ok']), (7000, 1024, 995))
         self.assertEqual((rs['K'], rs['M'], rs['n'], rs['ok']), (10000, 8, 1024, 1001))
         self.assertTrue(rw['exact'] and rs['exact'])   # every run agreed bit for bit with the software model
-        self.assertEqual(T.table6()[1][-2:], [
+        self.assertEqual(T.comparison_table()[1][-2:], [
             ['Snowball RW (V80)', '0.03 (0.0297)', '0.97 (0.972)', '0.04 (0.0384, 95% CI 0.0346–0.0427)'],
             ['Snowball RS (V80)', '0.04 (0.0417)', '0.98 (0.978)', '0.05 (0.0506, 95% CI 0.0453–0.0566)']])
         self.assertEqual(T.speedups(), {'RW vs Neal': '460,000', 'RW vs ReAIM': '17.7', 'RW vs STATICA': '39',
                                         'RS vs Neal': '349,000', 'RS vs ReAIM': '13.4', 'RS vs STATICA': '29.6'})
 
-    def test_table7_v80_power(self):
-        self.assertEqual([r[1:] for r in T.table7()[1]], [
+    def test_hardware_table(self):
+        self.assertEqual([r[1:] for r in T.hardware_table()[1]], [
             ['16', '8'], ['7,000', '10,000'], ['0.0297 / 0.0418', '0.0417 / 0.0545'], ['0.0384 / 0.0540', '0.0506 / 0.0661'],
             ['43.3 / 58.8', '43.3 / 58.4'], ['≤ 3.78', '≤ 4.75'], ['≤ 4.88', '≤ 5.77']])
 
-    def test_table8_scaling(self):
-        self.assertEqual(T.table8()[1], [
+    def test_scaling(self):
+        self.assertEqual(T.scaling_table()[1], [
             ['1,000', '63', '5,475', '0.34', '3,500', '0.661', '16,749', '15,471–18,169', '21.5'],
             ['2,000', '125', '7,807', '0.98', '7,000', '0.972', '9,607', '8,645–10,673', '42.8'],
             ['4,000', '250', '12,675', '3.17', '3,500', '0.980', '4,605', '4,096–5,169', '82.7'],
@@ -97,7 +97,7 @@ class Tables(unittest.TestCase):
 
 
 class Figures(unittest.TestCase):
-    def test_fig14_launch_values(self):
+    def test_launch_values(self):
         import figures as F
         graph, runs = F.launch_runs()
         ks = sorted({r['K'] for r in runs})
@@ -108,14 +108,14 @@ class Figures(unittest.TestCase):
         self.assertEqual(round(100 * ovh.count(434) / len(ovh)), 71)
         self.assertEqual(round(graph['beats'] * 64 / 1e6, 1), 4.1)
 
-    def test_fig13_fig14_render(self):
+    def test_figures_render(self):
         import tempfile
         import figures as F
         with tempfile.TemporaryDirectory() as d:
-            F.fig13(Path(d))
-            v = F.fig14(Path(d))
-            self.assertTrue((Path(d) / 'fig13_gset_runtime.pdf').stat().st_size > 0)
-            self.assertTrue((Path(d) / 'fig14_launch_time.pdf').stat().st_size > 0)
+            F.runtime_figure(Path(d))
+            v = F.launch_figure(Path(d))
+            self.assertTrue((Path(d) / 'gset_runtime.pdf').stat().st_size > 0)
+            self.assertTrue((Path(d) / 'launch_time.pdf').stat().st_size > 0)
         self.assertEqual(v['host time per run [ms]'], '0.0120–0.0139')
         self.assertEqual(v['at K = 7,000: write ID / start and poll / read summary [ms]'], ['0.00166', '0.00690', '0.00359'])
         self.assertEqual(v['graph load [MB, ms]'], [4.1, '926'])

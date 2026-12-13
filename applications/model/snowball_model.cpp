@@ -2,7 +2,7 @@
 // With N = 2,000 and a complete +-1 graph it equals the formal reference model sbw_ref.hpp (the V80 hardware) bit for bit
 // (validate.sh). It adds any N and sparse graphs, the calibration of the history-dependent inertia, two other update rules
 // (ablation) and wider threshold registers (coupling precision). This copy extends
-// ../../model/snowball_model.cpp (Tables III, IV, V and VIII) by external fields, a fixed group count and the best-visited state.
+// ../../model/snowball_model.cpp (Table 2 and Figs. 15, 16 and 19) by external fields, a fixed group count and the best-visited state.
 //
 // Engine (identical to sbw::run of sbw_ref.hpp except for the graph storage, the spin count and the field hf, 0 there):
 //   N arbitrary, G = ceil(N/16) groups of GS = 16 consecutive spins (or a forced G, -ng: ceil(N/16) <= G <= 128, the geometry

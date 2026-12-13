@@ -1,0 +1,20 @@
+{
+ "problem": "frustration index of four signed gene regulatory networks (Section 6.2.1, Table 5)",
+ "configuration": "1536",
+ "runs": 1024,
+ "units": "T0, T1 and q in units of the RMS row weight sqrt(mean_i sum_j w_ij^2); lam: gain of the history-dependent inertia, 0 = constant inertia; mode 1 = random scan, 0 = roulette wheel",
+ "schedules": {
+  "2048":  {"T0": 2, "T1": 0.03, "q": 0.1, "lam": 3.2, "mode": 1},
+  "8192":  {"T0": 2, "T1": 0.03, "q": 0.1, "lam": 3.2, "mode": 1},
+  "32768": {"T0": 2, "T1": 0.03, "q": 0.1, "lam": 0,   "mode": 1}
+ },
+ "table5": {
+  "yeast":      {"copies": 2, "K": 32768},
+  "ecoli":      {"copies": 1, "K": 32768},
+  "egfr":       {"copies": 4, "K": 8192},
+  "macrophage": {"copies": 2, "K": 32768}
+ },
+ "chosen_on": "schedules: the same networks with shuffled signs (four per network, genes/tune.py); copies and run length K, also the K of simulated annealing: the four networks of Table 5",
+ "sa_sweeps": [128, 256, 512, 1024, 2048, 8192, 32768],
+ "highs": {"version": "1.16.1", "threads": 1, "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "time_limit_s": 3600}
+}

@@ -1,0 +1,99 @@
+{
+ "about": "Haplotype phasing of HG002 (Table 7). Five repeats; snowball: each one, time of the optimization step on the device and host-inclusive; the others: median, minimum and maximum of the time, mean, minimum and maximum of the errors. hapcut2: on QHap's fragments, whatshap: without a reference genome, the settings with fewer errors, beside the other one. Errors after QHap's post-processing for snowball, qhap_gpu and windows_unrounded (the windows with unrounded couplings, solved by QHap's method in software), as written by the tool for the others",
+ "regions": {
+  "MHC": {
+   "snps": 10883,
+   "windows": 16,
+   "orientation_problems": 7,
+   "snowball": [
+    {"device_s": 0.9747584009747583, "host_s": 1.193305699, "hamming_errors": 0, "switch_errors": 0, "phased_snps": 10881},
+    {"device_s": 0.9747584009747583, "host_s": 1.19443286, "hamming_errors": 0, "switch_errors": 0, "phased_snps": 10881},
+    {"device_s": 0.9747584009747583, "host_s": 1.194849726, "hamming_errors": 0, "switch_errors": 0, "phased_snps": 10881},
+    {"device_s": 0.9747584009747583, "host_s": 1.1957254259999999, "hamming_errors": 0, "switch_errors": 0, "phased_snps": 10881},
+    {"device_s": 0.9747584009747583, "host_s": 1.194748174, "hamming_errors": 0, "switch_errors": 0, "phased_snps": 10881}
+   ],
+   "qhap_gpu": {
+    "solve_s": {"median": 4.594530243426561, "min": 4.500360960140824, "max": 4.928479250520468},
+    "hamming_errors": {"mean": 0.0, "min": 0.0, "max": 0.0},
+    "switch_errors": {"mean": 0.0, "min": 0.0, "max": 0.0},
+    "phased_snps": 10881.0
+   },
+   "qhap_other_steps_s": {"fragment_extraction": 6.461873307824135, "graph": 11.607726657763124, "post_processing": 3.7261706795543432, "vcf_writing": 0.026025844737887383},
+   "hapcut2": {
+    "process_s": {"median": 29.842550415545702, "min": 29.69171492010355, "max": 30.350736061111093},
+    "hamming_errors": {"mean": 0.0, "min": 0.0, "max": 0.0},
+    "switch_errors": {"mean": 0.0, "min": 0.0, "max": 0.0},
+    "phased_snps": 10881.0
+   },
+   "hapcut2_own_extraction": {
+    "extraction_s": {"median": 13.947126638144255, "min": 13.942818697541952, "max": 14.063753811642528},
+    "process_s": {"median": 34.57194191403687, "min": 34.491843957453966, "max": 35.0473645478487},
+    "hamming_errors": {"mean": 1.0, "min": 1.0, "max": 1.0},
+    "switch_errors": {"mean": 1.0, "min": 1.0, "max": 1.0},
+    "phased_snps": 10880.0
+   },
+   "whatshap": {
+    "phasing_s": {"median": 16.0, "min": 16.0, "max": 16.1},
+    "process_s": {"median": 56.15465374477208, "min": 55.70370142161846, "max": 56.24618020839989},
+    "hamming_errors": {"mean": 1.0, "min": 1.0, "max": 1.0},
+    "switch_errors": {"mean": 1.0, "min": 1.0, "max": 1.0},
+    "phased_snps": 10881.0
+   },
+   "whatshap_with_reference": {
+    "phasing_s": {"median": 14.9, "min": 14.8, "max": 15.1},
+    "process_s": {"median": 54.530740801244974, "min": 53.53101399540901, "max": 54.78038067743182},
+    "hamming_errors": {"mean": 1.0, "min": 1.0, "max": 1.0},
+    "switch_errors": {"mean": 1.0, "min": 1.0, "max": 1.0},
+    "phased_snps": 10878.0
+   },
+   "windows_unrounded": {"hamming_errors": {"mean": 0.0, "min": 0.0, "max": 0.0}, "switch_errors": {"mean": 0.0, "min": 0.0, "max": 0.0}, "phased_snps": 10881.0}
+  },
+  "chr22": {
+   "snps": 29394,
+   "windows": 43,
+   "orientation_problems": 30,
+   "snowball": [
+    {"device_s": 3.093798403093798, "host_s": 3.787074307, "hamming_errors": 79, "switch_errors": 14, "phased_snps": 29369},
+    {"device_s": 3.093798403093798, "host_s": 3.7872898200000003, "hamming_errors": 436, "switch_errors": 17, "phased_snps": 29369},
+    {"device_s": 3.093798403093798, "host_s": 3.785660368, "hamming_errors": 79, "switch_errors": 14, "phased_snps": 29369},
+    {"device_s": 3.093798403093798, "host_s": 3.788773801, "hamming_errors": 127, "switch_errors": 17, "phased_snps": 29369},
+    {"device_s": 3.093798403093798, "host_s": 3.7932632429999997, "hamming_errors": 79, "switch_errors": 14, "phased_snps": 29369}
+   ],
+   "qhap_gpu": {
+    "solve_s": {"median": 24.77611880004406, "min": 24.220669224858284, "max": 25.26685617864132},
+    "hamming_errors": {"mean": 115.0, "min": 115.0, "max": 115.0},
+    "switch_errors": {"mean": 11.0, "min": 11.0, "max": 11.0},
+    "phased_snps": 29369.0
+   },
+   "qhap_other_steps_s": {"fragment_extraction": 7.1392881367355585, "graph": 18.754936147481203, "post_processing": 15.837267205119133, "vcf_writing": 0.07339328527450562},
+   "hapcut2": {
+    "process_s": {"median": 25.23898559808731, "min": 25.09281001612544, "max": 25.563695069402456},
+    "hamming_errors": {"mean": 151.0, "min": 151.0, "max": 151.0},
+    "switch_errors": {"mean": 8.0, "min": 8.0, "max": 8.0},
+    "phased_snps": 29369.0
+   },
+   "hapcut2_own_extraction": {
+    "extraction_s": {"median": 20.298291474580765, "min": 20.244713516905904, "max": 20.449537752196193},
+    "process_s": {"median": 23.95991024747491, "min": 23.908511688932776, "max": 24.164729246869683},
+    "hamming_errors": {"mean": 162.0, "min": 162.0, "max": 162.0},
+    "switch_errors": {"mean": 22.0, "min": 22.0, "max": 22.0},
+    "phased_snps": 29368.0
+   },
+   "whatshap": {
+    "phasing_s": {"median": 45.4, "min": 45.3, "max": 46.1},
+    "process_s": {"median": 69.76738591492176, "min": 69.22310506366193, "max": 70.91837517730892},
+    "hamming_errors": {"mean": 155.0, "min": 155.0, "max": 155.0},
+    "switch_errors": {"mean": 10.0, "min": 10.0, "max": 10.0},
+    "phased_snps": 29369.0
+   },
+   "whatshap_with_reference": {
+    "phasing_s": {"median": 45.8, "min": 45.6, "max": 46.4},
+    "process_s": {"median": 70.21180945821106, "min": 69.7647323012352, "max": 70.96150426566601},
+    "hamming_errors": {"mean": 157.0, "min": 157.0, "max": 157.0},
+    "switch_errors": {"mean": 15.0, "min": 15.0, "max": 15.0},
+    "phased_snps": 29362.0
+   },
+   "windows_unrounded": {"hamming_errors": {"mean": 115.0, "min": 115.0, "max": 115.0}, "switch_errors": {"mean": 11.0, "min": 11.0, "max": 11.0}, "phased_snps": 29369.0}
+  }
+ }
+}

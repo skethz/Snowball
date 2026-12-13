@@ -1,0 +1,13 @@
+# applications/ (Python 3.10 or later; the versions with a number are those of the paper)
+numpy
+pandas                  # stocks/graph.py
+scipy                   # haplotypes
+dimod==0.12.24          # simulated annealing
+dwave-samplers==1.9.0
+highspy==1.16.1         # HiGHS
+whatshap==2.8           # haplotypes/tools.py whatshap
+# QHap, which haplotypes/ calls from its own clone (QHAP_DIR): the solver and the extraction of the fragments
+torch
+numba
+networkx
+pysam

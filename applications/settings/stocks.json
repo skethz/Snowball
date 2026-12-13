@@ -1,0 +1,16 @@
+{
+ "problem": "maximum independent set of 30 market graphs (Section 6.2.2, Table 6)",
+ "configuration": "1536",
+ "runs": 1024,
+ "units": "T0, T1 and q in units of the RMS row weight sqrt(mean_i sum_j w_ij^2); lam: gain of the history-dependent inertia, 0 = constant inertia; mode 1 = random scan, 0 = roulette wheel",
+ "graphs": {"correlation": 0.25, "years": 3, "sizes": [100, 500, 1500], "year_ends": [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]},
+ "schedules": {
+  "100":  {"K": 131072, "T0": 0.5,   "T1": 0.1, "q": 0.2, "lam": 3.2, "mode": 1},
+  "500":  {"K": 131072, "T0": 0.25,  "T1": 0.1, "q": 0.2, "lam": 0,   "mode": 1},
+  "1500": {"K": 131072, "T0": 0.125, "T1": 0.1, "q": 0.2, "lam": 0,   "mode": 1}
+ },
+ "chosen_on": "60 market graphs that end in 2015 (correlation thresholds 0.15, 0.25 and 0.30), after a first evaluation on the graphs of Table 6. Grid: T0 {0.03125, 0.0625, 0.125, 0.25, 0.5} x T1 {0.03, 0.1} x q {0, 0.03, 0.1, 0.2} x lam {0, 3.2} x mode {0, 1} at K = 32,768, the best six per size again with K = 32,768 and 131,072, the best three with 1,024 runs; the largest mean set wins",
+ "sa": {"sweeps": 32768, "runs": 1024},
+ "highs": {"version": "1.16.1", "threads": 1, "time_limit_s": 3600},
+ "kamis": {"commit": "2e4b3861b8063f05e8520434b97ce59e21ca49e7", "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "time_limit_s": 60, "threads": 1}
+}

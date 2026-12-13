@@ -1,0 +1,17 @@
+{
+ "problem": "haplotype phasing of the MHC and of chromosome 22, HG002 HiFi reads (Section 6.2.3, Table 7)",
+ "configuration": "688",
+ "window": 688,
+ "bits": 6,
+ "clip": 99.0,
+ "schedule": {"K": 32768, "T0": 4.0, "T1": 0.1, "q": 0.1, "lam": 0, "mode": 0},
+ "runs": 256,
+ "repeats": 5,
+ "units": "clip: percentile of |w| of a problem that is rounded to the largest coupling 63, larger ones are cut off; T0, T1 and q in units of the RMS row weight sqrt(mean_i sum_j w_ij^2); lam: gain of the history-dependent inertia, 0 = constant inertia; mode 0 = roulette wheel, 1 = random scan",
+ "chosen_on": "chromosome 6 without the MHC (haplotypes/tune.py), after a first evaluation on the MHC",
+ "tuning": {
+  "grid": {"clip": [99.0, 99.9], "T0": [2.0, 4.0, 8.0, 16.0], "T1": [0.03, 0.1], "q": [0.0, 0.03, 0.1], "lam": [0.0, 3.2], "mode": [0, 1]},
+  "first": {"K": 8192, "runs": 64, "keep": 8},
+  "second": {"K": [8192, 32768], "runs": [64, 256], "seeds": 3}
+ }
+}

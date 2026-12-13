@@ -1,0 +1,45 @@
+{
+ "about": "The two configurations (Table 4). Resources and clock: routed design. Cycles and power: measured on the card; a run takes K + fixed_cycles cycles",
+ "configurations": {
+  "1536": {
+   "spins": 1536,
+   "groups": 96,
+   "bit_planes_per_sign": 1,
+   "field_bits": 13,
+   "spin_selection": "random-scan",
+   "clock_mhz": 224.999999775,
+   "fixed_cycles": 401.0,
+   "lut": 1007551,
+   "lut_available": 2574208,
+   "lut_ram": 348318,
+   "registers": 458953,
+   "dsp": 1734,
+   "idle_w": 41.63479816036099,
+   "running_w": 54.72911475409837,
+   "worst_setup_slack_ns": 0.001,
+   "build_hours": 2.54,
+   "logic_uuid": "2dcfdd73b41710c3b25bee0d8557ad64",
+   "run_length_and_median_cycles": [[256, 657.0], [1024, 1425.0], [4096, 4497.0], [16384, 16785.0], [65536, 65937.0], [131072, 131473.0]]
+  },
+  "688": {
+   "spins": 688,
+   "groups": 43,
+   "bit_planes_per_sign": 6,
+   "field_bits": 18,
+   "spin_selection": "roulette-wheel",
+   "clock_mhz": 199.9999998,
+   "fixed_cycles": 342.0,
+   "lut": 1100172,
+   "lut_available": 2574208,
+   "lut_ram": 466590,
+   "registers": 309095,
+   "dsp": 886,
+   "idle_w": 41.15982575757577,
+   "running_w": 47.26862992125986,
+   "worst_setup_slack_ns": 0.005,
+   "build_hours": 2.71,
+   "logic_uuid": "95be668f752de489e576009724894c31",
+   "run_length_and_median_cycles": [[1024, 1366.0], [8192, 8534.0], [32768, 33110.0]]
+  }
+ }
+}

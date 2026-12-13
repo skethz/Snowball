@@ -1,0 +1,98 @@
+{
+ "about": "Four gene regulatory networks (Table 5). snowball: copies of the network per run, run length K, runs that reach the frustration index L, time per run on the device and host-inclusive; sa_144_cores: sweeps K, time per run while 144 processes run on 144 cores; highs_s: time to the proof with ten random seeds, one core; gurobi_published_s: Aref et al., Modeling and solving frustration (Gurobi 7.5.2), three formulations",
+ "networks": {
+  "yeast": {
+   "nodes": 690,
+   "edges": 1080,
+   "L": 41,
+   "snowball": [
+    {"copies": 1, "K": 2048, "runs": 1024, "successes": 8, "calibration_runs": 16, "device_s": 1.0884444455328889e-05, "host_s": 5.98046640625e-05},
+    {"copies": 1, "K": 8192, "runs": 1024, "successes": 39, "calibration_runs": 16, "device_s": 3.819111114930222e-05, "host_s": 8.650895410156249e-05},
+    {"copies": 1, "K": 32768, "runs": 1024, "successes": 130, "calibration_runs": 0, "device_s": 0.00014741777792519556, "host_s": 0.00019580118847656251},
+    {"copies": 2, "K": 2048, "runs": 1024, "successes": 23, "calibration_runs": 16, "device_s": 1.0884444455328889e-05, "host_s": 5.9782955078124997e-05},
+    {"copies": 2, "K": 8192, "runs": 1024, "successes": 72, "calibration_runs": 16, "device_s": 3.819111114930222e-05, "host_s": 8.64233583984375e-05},
+    {"copies": 2, "K": 32768, "runs": 1024, "successes": 297, "calibration_runs": 0, "device_s": 0.00014741777792519556, "host_s": 0.00019561484277343748}
+   ],
+   "sa_144_cores": [
+    {"K": 128, "runs": 1024, "successes": 7, "seconds_per_run": 0.0008807367420900181},
+    {"K": 256, "runs": 1024, "successes": 11, "seconds_per_run": 0.001740428870646354},
+    {"K": 512, "runs": 1024, "successes": 28, "seconds_per_run": 0.0034639239689420323},
+    {"K": 1024, "runs": 1024, "successes": 56, "seconds_per_run": 0.006864994120294765},
+    {"K": 2048, "runs": 1024, "successes": 84, "seconds_per_run": 0.013747393277784188},
+    {"K": 8192, "runs": 1024, "successes": 152, "seconds_per_run": 0.05461519326720583},
+    {"K": 32768, "runs": 1024, "successes": 270, "seconds_per_run": 0.21889302963390944}
+   ],
+   "highs_s": [2.3461797181516886, 2.37747466750443, 2.8216287568211555, 3.4044563230127096, 3.6463822554796934, 3.682897876948118, 3.8278394844383, 4.096308024600148, 4.145499005913734, 4.16723851673305],
+   "gurobi_published_s": {"AND": 0.18, "XOR": 0.11, "ABS": 0.15}
+  },
+  "ecoli": {
+   "nodes": 1461,
+   "edges": 3215,
+   "L": 371,
+   "snowball": [
+    {"copies": 1, "K": 2048, "runs": 1024, "successes": 5, "calibration_runs": 16, "device_s": 1.0884444455328889e-05, "host_s": 6.0812515625000006e-05},
+    {"copies": 1, "K": 8192, "runs": 1024, "successes": 23, "calibration_runs": 16, "device_s": 3.819111114930222e-05, "host_s": 8.733191015624999e-05},
+    {"copies": 1, "K": 32768, "runs": 1024, "successes": 162, "calibration_runs": 0, "device_s": 0.00014741777792519556, "host_s": 0.00019677283398437497}
+   ],
+   "sa_144_cores": [
+    {"K": 128, "runs": 1024, "successes": 0, "seconds_per_run": 0.0019642305835371925},
+    {"K": 256, "runs": 1024, "successes": 2, "seconds_per_run": 0.003875133128145315},
+    {"K": 512, "runs": 1024, "successes": 18, "seconds_per_run": 0.007672356073258084},
+    {"K": 1024, "runs": 1024, "successes": 42, "seconds_per_run": 0.015278436841248577},
+    {"K": 2048, "runs": 1024, "successes": 98, "seconds_per_run": 0.03047034845632665},
+    {"K": 8192, "runs": 1024, "successes": 253, "seconds_per_run": 0.12145229149609804},
+    {"K": 32768, "runs": 1024, "successes": 434, "seconds_per_run": 0.4843512685969472}
+   ],
+   "highs_s": [38.61586233228445, 39.84801319427788, 40.74888981692493, 42.22190654091537, 44.15802947059274, 47.271686382591724, 48.39670944772661, 48.642297284677625, 50.41933814436197, 3408.135198486969],
+   "gurobi_published_s": {"AND": 0.99, "XOR": 1.97, "ABS": 0.74}
+  },
+  "egfr": {
+   "nodes": 329,
+   "edges": 779,
+   "L": 193,
+   "snowball": [
+    {"copies": 1, "K": 2048, "runs": 1024, "successes": 19, "calibration_runs": 16, "device_s": 1.0884444455328889e-05, "host_s": 6.094353125e-05},
+    {"copies": 1, "K": 8192, "runs": 1024, "successes": 55, "calibration_runs": 16, "device_s": 3.819111114930222e-05, "host_s": 8.7657810546875e-05},
+    {"copies": 1, "K": 32768, "runs": 1024, "successes": 86, "calibration_runs": 0, "device_s": 0.00014741777792519556, "host_s": 0.0001966910927734375},
+    {"copies": 4, "K": 2048, "runs": 1024, "successes": 60, "calibration_runs": 16, "device_s": 1.0884444455328889e-05, "host_s": 6.07870927734375e-05},
+    {"copies": 4, "K": 8192, "runs": 1024, "successes": 230, "calibration_runs": 16, "device_s": 3.819111114930222e-05, "host_s": 8.719677148437501e-05},
+    {"copies": 4, "K": 32768, "runs": 1024, "successes": 371, "calibration_runs": 0, "device_s": 0.00014741777792519556, "host_s": 0.000196485080078125}
+   ],
+   "sa_144_cores": [
+    {"K": 128, "runs": 1024, "successes": 12, "seconds_per_run": 0.00047617210640083207},
+    {"K": 256, "runs": 1024, "successes": 24, "seconds_per_run": 0.0009271293796367443},
+    {"K": 512, "runs": 1024, "successes": 48, "seconds_per_run": 0.0018313403214114338},
+    {"K": 1024, "runs": 1024, "successes": 100, "seconds_per_run": 0.00364040410764805},
+    {"K": 2048, "runs": 1024, "successes": 175, "seconds_per_run": 0.007258791800139221},
+    {"K": 8192, "runs": 1024, "successes": 275, "seconds_per_run": 0.028610991484577387},
+    {"K": 32768, "runs": 1024, "successes": 406, "seconds_per_run": 0.11358265035475293}
+   ],
+   "highs_s": [6.674408150836825, 7.502475479617715, 7.772124033421278, 8.615846160799265, 10.43340727314353, 12.351196566596627, 12.943527238443494, 12.95793772302568, 20.532736780121922, 21.296746592968702],
+   "gurobi_published_s": {"AND": 0.27, "XOR": 0.21, "ABS": 0.23}
+  },
+  "macrophage": {
+   "nodes": 678,
+   "edges": 1425,
+   "L": 332,
+   "snowball": [
+    {"copies": 1, "K": 2048, "runs": 1024, "successes": 2, "calibration_runs": 16, "device_s": 1.0884444455328889e-05, "host_s": 5.987006640625e-05},
+    {"copies": 1, "K": 8192, "runs": 1024, "successes": 28, "calibration_runs": 16, "device_s": 3.819111114930222e-05, "host_s": 8.653191796875e-05},
+    {"copies": 1, "K": 32768, "runs": 1024, "successes": 91, "calibration_runs": 0, "device_s": 0.00014741777792519556, "host_s": 0.00019568956152343748},
+    {"copies": 2, "K": 2048, "runs": 1024, "successes": 4, "calibration_runs": 16, "device_s": 1.0884444455328889e-05, "host_s": 5.9764892578125e-05},
+    {"copies": 2, "K": 8192, "runs": 1024, "successes": 45, "calibration_runs": 16, "device_s": 3.819111114930222e-05, "host_s": 8.70412197265625e-05},
+    {"copies": 2, "K": 32768, "runs": 1024, "successes": 190, "calibration_runs": 0, "device_s": 0.00014741777792519556, "host_s": 0.0001958171787109375}
+   ],
+   "sa_144_cores": [
+    {"K": 128, "runs": 1024, "successes": 0, "seconds_per_run": 0.0009867980768689627},
+    {"K": 256, "runs": 1024, "successes": 3, "seconds_per_run": 0.0019276534527422411},
+    {"K": 512, "runs": 1024, "successes": 18, "seconds_per_run": 0.003805019422656014},
+    {"K": 1024, "runs": 1024, "successes": 58, "seconds_per_run": 0.0075493238453186095},
+    {"K": 2048, "runs": 1024, "successes": 115, "seconds_per_run": 0.015022871204454339},
+    {"K": 8192, "runs": 1024, "successes": 282, "seconds_per_run": 0.06143463061501582},
+    {"K": 32768, "runs": 1024, "successes": 507, "seconds_per_run": 0.24187022012968856}
+   ],
+   "highs_s": [49.14354613609612, 53.67574126087129, 58.094247199594975, 58.13893893919885, 64.81310991756618, 67.53181639686227, 78.80177938751876, 84.70354245603085, 89.69396653585136, 96.19772312603891],
+   "gurobi_published_s": {"AND": 0.34, "XOR": 0.26, "ABS": 0.49}
+  }
+ }
+}

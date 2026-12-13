@@ -21,3 +21,15 @@ __pycache__/
 *.pyc
 .venv/
 .DS_Store
+
+# applications: build outputs, downloaded data and graphs from licensed returns
+applications/model/snowball_model
+applications/model/libsbm.so
+applications/model/cmp_ref
+applications/model/cmp_ref_g50
+applications/model/validation/
+applications/stocks/native/libreduce.so
+applications/networks/
+applications/graphs/
+applications/data_hap/
+*.graph

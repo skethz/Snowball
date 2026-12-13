@@ -2,8 +2,8 @@
 
 Hardware sources, cycle-level model, experiment scripts and measured data for the evaluation of **Snowball** on an AMD Alveo V80 accelerator card.
 
-By **Seungki Hong**, **Kyeongwon Jeong**, and **Taekwang Jang**<br>
-ETH Zurich
+By **Seungki Hong**<sup>1</sup>, **Kyeongwon Jeong**<sup>2</sup>, and **Taekwang Jang**<sup>1</sup><br>
+<sup>1</sup> ETH Zurich, <sup>2</sup> Yonsei University
 
 [![arXiv](https://img.shields.io/badge/arXiv-2601.21058v2-215CAF?logo=arxiv)](https://arxiv.org/abs/2601.21058v2)
 [![Code](https://img.shields.io/badge/Code-GitHub-215CAF?logo=github)](https://github.com/skethz/Snowball)
@@ -11,7 +11,7 @@ ETH Zurich
 [![Results](https://img.shields.io/badge/Results-Tables_III--VIII-215CAF)](#results)
 [![License](https://img.shields.io/badge/License-Apache_2.0-215CAF)](LICENSE)
 
-> **Abstract:** Ising machines have emerged as accelerators for combinatorial optimization. To enable practical deployment, this work aims to reduce time-to-solution (TTS), the time a solver needs to reach a target solution quality with a given probability, by addressing three challenges: (1) hardware topology, (2) spin selection and update algorithms, and (3) scalable coupling-coefficient precision. Restricted topologies require minor embedding; naive parallel updates can oscillate or stall; and limited precision can preclude feasible mappings or degrade solution quality. This work presents *Snowball*, a digital, scalable, all-to-all coupled Ising machine that integrates dual-mode Markov chain Monte Carlo spin selection with group-parallel spin updates: in every clock cycle each group of 16 spins applies at most one flip, and an inertia that depends on each spin's recent history suppresses the flip-backs of simultaneous updates. The design scales with the problem size: only the coupling logic grows faster than the number of spins, quadratically like the couplings themselves, while the flips per cycle grow in proportion to it. Couplings wider than ±1 take one coupling memory per bit plane and sign; on a cycle-level model, four planes per sign reach within 1% of the best cut on a 2,000-spin complete graph with 8-bit Gaussian couplings, which ±1 couplings never reach. A prototype with ±1 couplings on an AMD Alveo V80 accelerator card reaches the target cut of the 2,000-spin complete-graph benchmark of prior work with probability 0.99 in **0.0384 ms** (TTS(0.99)), **17.7×** below the value reported for the simulator of a state-of-the-art Ising machine.
+> **Abstract:** Ising machines accelerate combinatorial optimization. To reduce time-to-solution, this work addresses hardware topology, spin selection and update algorithms, and coupling precision. *Snowball* is a digital, scalable, all-to-all coupled Ising machine that integrates dual-mode Markov chain Monte Carlo spin selection with group-parallel updates: each group of 16 spins applies at most one flip per cycle, and a history-dependent inertia suppresses flip-backs. Only the coupling logic grows faster than the number of spins, while flips per cycle grow linearly. Couplings wider than ±1 take one memory per bit plane and sign; on a cycle-level model, four planes reach within 1% of the best cut on a 2,000-spin complete graph with 8-bit Gaussian couplings. An AMD Alveo V80 prototype with ±1 couplings reaches the target cut of a 2,000-spin benchmark with probability 0.99 in **0.0384 ms**, **17.7×** below the simulated value reported for a state-of-the-art Ising machine. On two further configurations with zero couplings, external fields and bit planes, Snowball finds the exact frustration index of four gene regulatory networks and the best-known independent set of 29 of 30 market graphs, and phases haplotypes without error in the MHC region and with 0.545% misphased SNPs on chromosome 22.
 
 <p align="center">
   <img src="figures/speedup.png" width="760" alt="TTS(0.99) speedup over Neal on the K2000 Max-Cut instance">
@@ -19,33 +19,32 @@ ETH Zurich
 
 *Fig. 1: Speedup in TTS(0.99) over the Neal baseline (17,693 ms) on the K<sub>2000</sub> Max-Cut instance. Snowball: measured on the V80 in its roulette-wheel (RW) and random-scan (RS) modes; the other machines: published values.*
 
-**Table VI: TTS(0.99) on the K<sub>2000</sub> Max-Cut instance (target cut 33,000).**
+## <a name="applications"></a> 🧬 Applications
 
-| Ising machine | Hardware | t<sub>a</sub> [ms] | P<sub>a</sub>(t<sub>a</sub>) | TTS(0.99) [ms] |
-| --- | --- | ---: | ---: | ---: |
-| Neal | CPU | 4610 / 5646 | 0.38 / 0.77 | 44413 / 17693 |
-| CIM | Optics | 5 | 0.02 | 1139.74 |
-| SB | FPGA | 0.5 | 0.04 | 56.14 |
-| STATICA<sup>†</sup> | ASIC | 0.13 / 0.48 | 0.07 / 0.77 | 8.23 / 1.5 |
-| ReAIM<sup>‡</sup> | ASIC | 0.15 / 0.23 | 0.47 / 0.8 | 1.11 / 0.68 |
-| **Snowball RW** | **FPGA (V80)** | **0.0297** | **0.972** | **0.0384** (0.0346–0.0427) |
-| **Snowball RS** | **FPGA (V80)** | **0.0417** | **0.978** | **0.0506** (0.0453–0.0566) |
+<p align="center">
+  <img src="figures/applications.png" width="980" alt="Three applications on the V80: gene regulatory networks, market graphs and haplotype phasing">
+</p>
 
-<sup>†</sup> 2K-spin STATICA simulator. <sup>‡</sup> ReAIM simulator. Values other than Snowball's are taken from the respective publications. Snowball: AMD Alveo V80 at 250 MHz; RW with K = 7,000 cycles, RS with K = 10,000 cycles and M = 8 proposals per group and cycle; 1,024 held-out runs per mode, each checked bit for bit against the software model; 95% Clopper–Pearson intervals in brackets. The paper's table rounds Snowball's values to two decimals.
+*Fig. 20 of the extended version: Three applications on the V80. Left: the problem in a small made-up example. Middle: the same example on the Ising machine in its best state (numbers: couplings J; black: spin up, grey: spin down). Right: measured times; each headline is the other solver's time divided by Snowball's host-inclusive time, rounded down. All times exclude loading the problem onto the card. (a) Genes activate or inhibit each other. Every gene gets one of two states so that as few of these relations as possible are violated; in the example, one always is (dashed). SA: simulated annealing on 144 cores. (b) An edge joins two stocks whose prices move together. Wanted is the largest set of stocks without an edge between them (black). Right: one graph of 1,415–1,452 stocks per year-end; the cross marks the graph on which Snowball misses the best-known size by one stock. On most smaller graphs, a simple heuristic is faster than Snowball. (c) Every person has two copies of each chromosome, which differ at single letters (SNPs). Reads are pieces of one copy; the task is to sort all letters into the two copies. Right: time of the optimization step and SNPs on the wrong copy (errors) for two genome regions; Snowball's errors on chr22 are the mean of five repeats (79–436).*
+
+Two further configurations of Snowball solve three problems from biology and finance. On four gene regulatory networks, Snowball finds the exact frustration index, up to 2.6× faster than simulated annealing on 144 cores, though not on the smallest network. On market graphs, it reaches the best-known independent set of 29 of 30 graphs, on nine of the ten largest with a TTS(0.99) of 3.50–185 ms against 1,225–3,345 ms for KaMIS, which solves all 30. On DNA, its optimization step is 3.8× (MHC) and 6.5× (chr22) faster than that of QHap on a GPU, without an error on the MHC and with 160 instead of 115 misphased SNPs on chr22.
+
+The guide in [`applications/`](applications/README.md) has the code, the data of Tables 4, 5 and 7 and the commands for every experiment; Table 6 rests on licensed market data, which are not in this repository. The abstract and the applications belong to the extended version of the paper (Section 6, with its Tables 4 to 7); all other tables and figures keep the numbers of arXiv v2.
 
 ## 📑 Contents
 
-1. [Environment](#environment)
-2. [Installation](#installation)
-3. [Repository Layout](#repository-layout)
-4. [Benchmark Instances](#benchmark-instances)
-5. [Reproducing the Evaluation](#reproducing-the-evaluation)
-6. [Results](#results)
-7. [Algorithm](#algorithm)
-8. [Architecture](#architecture)
-9. [Reproducibility](#reproducibility)
-10. [Citation](#citation)
-11. [License](#license)
+1. [Applications](#applications)
+2. [Environment](#environment)
+3. [Installation](#installation)
+4. [Repository Layout](#repository-layout)
+5. [Benchmark Instances](#benchmark-instances)
+6. [Reproducing the Evaluation](#reproducing-the-evaluation)
+7. [Results](#results)
+8. [Algorithm](#algorithm)
+9. [Architecture](#architecture)
+10. [Reproducibility](#reproducibility)
+11. [Citation](#citation)
+12. [License](#license)
 
 ## <a name="environment"></a> 📢 Environment
 
@@ -83,6 +82,7 @@ The tables and figures can be regenerated from [`data/`](data/) without any of t
 | [`data/`](data/) | The measured data behind every number of Tables III–VIII and Figs. 13–14 |
 | [`tools/`](tools/) | `tables.py` and `figures.py`: Tables III–VIII and Figs. 13–14 from `data/` |
 | [`tests/`](tests/) | Checks that the regenerated tables, figures and summaries equal the published ones |
+| [`applications/`](applications/README.md) | Section 6 of the extended version: genes, stocks and DNA on two further configurations, with their own hardware sources, model, data, tables and tests |
 | [`docs/reproduction.md`](docs/reproduction.md) | Protocols, commands, run IDs, costs and output formats of every experiment |
 
 ## <a name="benchmark-instances"></a> 🧩 Benchmark Instances
@@ -121,7 +121,7 @@ The V80 experiments need the board image: [`hw/board/build_image.sh`](hw/board/b
 
 ## <a name="results"></a> 📈 Results
 
-Output of `python3 tools/tables.py`, identical to the paper (Table III with rows and columns swapped).
+Output of `python3 tools/tables.py`, identical to the paper (Table III with rows and columns swapped, Table VI with Snowball's unrounded values). Tables 4, 5 and 7 of the extended version: `python3 applications/tools/tables.py`.
 
 **Table III: Best signed cut of 20 runs on Gset (higher is better), all algorithms at 4,096 steps that each evaluate every spin once.**
 
@@ -163,6 +163,20 @@ Output of `python3 tools/tables.py`, identical to the paper (Table III with rows
 | 3 | 6 | 98.80 | 0.271 | 0.432 | 0.384–0.489 |
 | 4 | 8 | 99.37 | 0.875 | 0.0659 | 0.0609–0.0714 |
 | 7 (8-bit) | 14 | 99.44 | 0.915 | 0.0556 | 0.0511–0.0605 |
+
+**Table VI: TTS(0.99) on the K<sub>2000</sub> Max-Cut instance (target cut 33,000).**
+
+| Ising machine | Hardware | t<sub>a</sub> [ms] | P<sub>a</sub>(t<sub>a</sub>) | TTS(0.99) [ms] |
+| --- | --- | ---: | ---: | ---: |
+| Neal | CPU | 4610 / 5646 | 0.38 / 0.77 | 44413 / 17693 |
+| CIM | Optics | 5 | 0.02 | 1139.74 |
+| SB | FPGA | 0.5 | 0.04 | 56.14 |
+| STATICA<sup>†</sup> | ASIC | 0.13 / 0.48 | 0.07 / 0.77 | 8.23 / 1.5 |
+| ReAIM<sup>‡</sup> | ASIC | 0.15 / 0.23 | 0.47 / 0.8 | 1.11 / 0.68 |
+| **Snowball RW** | **FPGA (V80)** | **0.0297** | **0.972** | **0.0384** (0.0346–0.0427) |
+| **Snowball RS** | **FPGA (V80)** | **0.0417** | **0.978** | **0.0506** (0.0453–0.0566) |
+
+<sup>†</sup> 2K-spin STATICA simulator. <sup>‡</sup> ReAIM simulator. Values other than Snowball's are taken from the respective publications. Snowball: AMD Alveo V80 at 250 MHz; RW with K = 7,000 cycles, RS with K = 10,000 cycles and M = 8 proposals per group and cycle; 1,024 held-out runs per mode, each checked bit for bit against the software model; 95% Clopper–Pearson intervals in brackets. The paper's table rounds Snowball's values to two decimals.
 
 **Table VII: Snowball on the AMD Alveo V80 (250 MHz): measured time, power and energy per mode.**
 
@@ -211,9 +225,10 @@ The [reproduction guide](docs/reproduction.md) covers the protocol, commands, ru
 
 ```bash
 python -m unittest discover -s tests -v
+python -m unittest discover -s applications/tests -v        # the applications, Tables 4, 5 and 7
 ```
 
-They regenerate Tables III–VIII, the values stated in the text and Figs. 13–14 and compare them with the paper; they rebuild every stored summary (Tables III, IV, V, VII and VIII) byte for byte from the raw data next to it; and, once `instances/WK2000_1.rud` has been fetched, they run the cycle-level model on held-out run IDs of the card and compare cut and flip count per run with the V80 measurements of Table VI. Further checks of the hardware sources:
+The tests of the first command regenerate Tables III–VIII, the values stated in the text and Figs. 13–14 and compare them with the paper; they rebuild every stored summary (Tables III, IV, V, VII and VIII) byte for byte from the raw data next to it; and, once `instances/WK2000_1.rud` has been fetched, they run the cycle-level model on held-out run IDs of the card and compare cut and flip count per run with the V80 measurements of Table VI. Further checks of the hardware sources:
 
 ```bash
 bash model/validate.sh               # model against the formal reference model, bit for bit (~30 s)
@@ -241,4 +256,4 @@ The cuts, success counts and flip counts of every experiment are deterministic f
 
 Copyright 2026 The Snowball authors. This repository is released under the [Apache License 2.0](LICENSE).
 
-The build flow calls the [AVED](https://github.com/Xilinx/AVED) shell, its AMI library and the Vivado and Vitis tools; they come from AMD under their own licenses and are not part of the repository. Two kinds of files are output of these tools: the reports in [`data/v80/util/`](data/v80/util/) and [`data/table8/ooc/`](data/table8/ooc/) keep the notices that Vivado writes into them, and [`hw/host/mock/xsca_v80_hw.h`](hw/host/mock/xsca_v80_hw.h) repeats the register map that Vitis HLS generates for the data mover. The headers `ami*.h` in [`hw/host/mock/`](hw/host/mock/) only declare the calls of the AMI interface that the software model of the card answers. Benchmark instances and solvers are downloaded from their sources and stay under the terms given there.
+The build flow calls the [AVED](https://github.com/Xilinx/AVED) shell, its AMI library and the Vivado and Vitis tools; they come from AMD under their own licenses and are not part of the repository. Two kinds of files are output of these tools: the reports in [`data/v80/util/`](data/v80/util/) and [`data/table8/ooc/`](data/table8/ooc/) keep the notices that Vivado writes into them, and [`hw/host/mock/xsca_v80_hw.h`](hw/host/mock/xsca_v80_hw.h) repeats the register map that Vitis HLS generates for the data mover. The headers `ami*.h` in [`hw/host/mock/`](hw/host/mock/) only declare the calls of the AMI interface that the software model of the card answers. Benchmark instances, the data sets of the applications and all other solvers are downloaded from their sources and stay under the terms given there.
